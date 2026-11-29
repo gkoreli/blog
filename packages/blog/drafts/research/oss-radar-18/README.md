@@ -40,6 +40,14 @@ The release recheck on November 25 still found mise v2026.11.14, Dagger v0.21.12
 
 The selection, project entries, synthesis, and distillation were reviewed against the linked receipts and pinned code. GitHub still listed the three tested stable releases on November 26. mise's v2026.11.15 release PR was open. [mise release tracking](https://github.com/jdx/mise/pull/16102) · [Exact candidate preview](candidate-preview-2026-11-26.json).
 
+## November 29 release recheck
+
+mise v2026.11.15 shipped November 29 at `a059d5fecc506ecd0c4b94583ad362cd91c8030b`. The released task executor, source matcher, and Landlock code changed. We ran the existing fixture on the official checksummed ARM64 musl binary in a fresh Alpine 3.23.4 guest with kernel 6.18.22. The sandbox still refused the undeclared read. A read allowance let the task run and kept returning the old output after the allowed file changed. Adding the file to `sources` made the task rebuild. For the same-size, same-time source edit, the ordinary task skipped and both content-checking modes rebuilt. These results cover the fixture's literal input paths and this Linux environment. [Release](https://github.com/jdx/mise/releases/tag/v2026.11.15) · [Released source comparison](https://github.com/jdx/mise/compare/v2026.11.14...v2026.11.15) · [Trial receipt](mise/alpine-v2026.11.15-2026-11-29.json).
+
+Dagger v0.21.12 and restic v0.20.0 remained the latest stable releases. An open Dagger proposal responds to a report about different checkout permissions producing different cache keys. It changes the mode bits used by the stat hash. The released hash still includes the file's mode. The proposal leaves the host diff and Dockerfile copy paths exercised here outside its scope. [Dagger report](https://github.com/dagger/dagger/issues/15034) · [Proposed change](https://github.com/dagger/dagger/pull/15308/files) · [Released stat hash](https://github.com/dagger/dagger/blob/6ccf00943c1b4f065dea791b6d6ee956573fdabe/engine/filesync/hash.go#L30-L51) · [restic release](https://github.com/restic/restic/releases/tag/v0.20.0).
+
+The advice still fits the findings. The manuscript matches preview SHA-256 `ac8519764c6771af0e6e0f506acd1dddf367dbbd9a910ad7a30ee1e47289d13f`. The site inputs used by the November 26 preview are current. The November 30 08:00 Pacific target still requires approval. The hosted workflow is `disabled_manually` and the manifest is empty. [Candidate preview](candidate-preview-2026-11-26.json) · [Hosted publisher](https://github.com/gkoreli/blog/actions/workflows/november-publication.yml).
+
 ## Next bounded action
 
-Before the November 30 target, check for releases or discussion that changes the advice and compare the recorded manuscript hash with the release candidate. The hosted publisher is paused and the manifest is empty.
+After release approval, queue the reviewed bytes for the approved date and use the hosted check to verify the dependency install before publication. Recheck any intervening upstream change that affects the advice.

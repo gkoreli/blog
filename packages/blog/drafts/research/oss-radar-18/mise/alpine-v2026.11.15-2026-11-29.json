@@ -1,0 +1,259 @@
+{
+  "tested_on": "2026-11-29",
+  "release": "v2026.11.15",
+  "source_commit": "a059d5fecc506ecd0c4b94583ad362cd91c8030b",
+  "environment": {
+    "distribution": "Alpine 3.23.4",
+    "system": "Linux",
+    "kernel": "6.18.22-0-virt",
+    "arch": "aarch64",
+    "mise": "2026.11.15 linux-arm64 (2026-11-29)"
+  },
+  "binary_sha256": "f3788bd61eb55b3df6452867ac416e4730b7d1505dadd92e5d79912b201872c7",
+  "task_configuration_cases": {
+    "ordinary_cache": {
+      "sandbox_requested": false,
+      "declared_inputs": [
+        "src/app.txt"
+      ],
+      "runs": {
+        "first": {
+          "status": 0,
+          "output": "application\ndebug\n",
+          "diagnostics": [
+            "[build] cache miss: no matching cache entry"
+          ]
+        },
+        "mode_changed": {
+          "status": 0,
+          "output": "application\ndebug\n",
+          "diagnostics": [
+            "[build] restored outputs from cache 4a6f479768435de4b15862b05c41aa7f357ec34cc21357ae31de75641d10cf74"
+          ]
+        },
+        "fresh_output": {
+          "status": 0,
+          "output": "application\ndebug\n",
+          "diagnostics": [
+            "[build] restored outputs from cache 4a6f479768435de4b15862b05c41aa7f357ec34cc21357ae31de75641d10cf74"
+          ]
+        },
+        "source_changed": {
+          "status": 0,
+          "output": "application-v2\nrelease\n",
+          "diagnostics": [
+            "[build] cache miss: no matching cache entry"
+          ]
+        }
+      }
+    },
+    "sandbox_missing_input": {
+      "sandbox_requested": true,
+      "declared_inputs": [
+        "src/app.txt"
+      ],
+      "runs": {
+        "first": {
+          "status": 1,
+          "output": null,
+          "diagnostics": [
+            "[build] cache miss: no matching cache entry",
+            "cat: can't open 'build-mode.txt': Permission denied"
+          ]
+        },
+        "mode_changed": {
+          "status": 1,
+          "output": null,
+          "diagnostics": [
+            "[build] cache miss: no matching cache entry",
+            "cat: can't open 'build-mode.txt': Permission denied"
+          ]
+        },
+        "fresh_output": {
+          "status": 1,
+          "output": null,
+          "diagnostics": [
+            "[build] cache miss: no matching cache entry",
+            "cat: can't open 'build-mode.txt': Permission denied"
+          ]
+        },
+        "source_changed": {
+          "status": 1,
+          "output": null,
+          "diagnostics": [
+            "[build] cache miss: no matching cache entry",
+            "cat: can't open 'build-mode.txt': Permission denied"
+          ]
+        }
+      }
+    },
+    "sandbox_declared_input": {
+      "sandbox_requested": true,
+      "declared_inputs": [
+        "src/app.txt",
+        "build-mode.txt"
+      ],
+      "runs": {
+        "first": {
+          "status": 0,
+          "output": "application\ndebug\n",
+          "diagnostics": [
+            "[build] cache miss: no matching cache entry"
+          ]
+        },
+        "mode_changed": {
+          "status": 0,
+          "output": "application\nrelease\n",
+          "diagnostics": [
+            "[build] cache miss: no matching cache entry"
+          ]
+        },
+        "fresh_output": {
+          "status": 0,
+          "output": "application\nrelease\n",
+          "diagnostics": [
+            "[build] restored outputs from cache 90e351b93b06cf999235d4ab51d35ef0033bf260056521148275f267b941a3bf"
+          ]
+        },
+        "source_changed": {
+          "status": 0,
+          "output": "application-v2\nrelease\n",
+          "diagnostics": [
+            "[build] cache miss: no matching cache entry"
+          ]
+        }
+      }
+    },
+    "sandbox_with_read_allowance": {
+      "sandbox_requested": true,
+      "declared_inputs": [
+        "src/app.txt"
+      ],
+      "runs": {
+        "first": {
+          "status": 0,
+          "output": "application\ndebug\n",
+          "diagnostics": [
+            "[build] cache miss: no matching cache entry"
+          ]
+        },
+        "mode_changed": {
+          "status": 0,
+          "output": "application\ndebug\n",
+          "diagnostics": [
+            "[build] restored outputs from cache 3594966e64e8c65c90926be14dec11280d5e6790daf796054632119dce668e25"
+          ]
+        },
+        "fresh_output": {
+          "status": 0,
+          "output": "application\ndebug\n",
+          "diagnostics": [
+            "[build] restored outputs from cache 3594966e64e8c65c90926be14dec11280d5e6790daf796054632119dce668e25"
+          ]
+        },
+        "source_changed": {
+          "status": 0,
+          "output": "application-v2\nrelease\n",
+          "diagnostics": [
+            "[build] cache miss: no matching cache entry"
+          ]
+        }
+      },
+      "allowed_reads": [
+        "build-mode.txt"
+      ]
+    }
+  },
+  "same_size_same_mtime_source_edit": {
+    "ordinary_task": {
+      "initial": {
+        "output": "edition-A\n",
+        "restored_key": null,
+        "skipped_as_fresh": false,
+        "cache_miss": false
+      },
+      "unchanged_repeat": {
+        "output": "edition-A\n",
+        "restored_key": null,
+        "skipped_as_fresh": true,
+        "cache_miss": false
+      },
+      "edit": {
+        "same_size": true,
+        "same_mtime": true,
+        "same_inode": true,
+        "ctime_changed": true
+      },
+      "after_edit_with_existing_output": {
+        "output": "edition-A\n",
+        "restored_key": null,
+        "skipped_as_fresh": true,
+        "cache_miss": false
+      },
+      "forced_run": {
+        "output": "edition-B\n",
+        "restored_key": null,
+        "skipped_as_fresh": false,
+        "cache_miss": false
+      }
+    },
+    "artifact_cache": {
+      "initial": {
+        "output": "edition-A\n",
+        "restored_key": null,
+        "skipped_as_fresh": false,
+        "cache_miss": true
+      },
+      "unchanged_repeat": {
+        "output": "edition-A\n",
+        "restored_key": "7a0bd0bd1413d65d61f87816b219149af66e1a9b051a1ada35ec0664e58b8b4a",
+        "skipped_as_fresh": false,
+        "cache_miss": false
+      },
+      "edit": {
+        "same_size": true,
+        "same_mtime": true,
+        "same_inode": true,
+        "ctime_changed": true
+      },
+      "after_edit_with_existing_output": {
+        "output": "edition-B\n",
+        "restored_key": null,
+        "skipped_as_fresh": false,
+        "cache_miss": true
+      },
+      "after_removing_output": {
+        "output": "edition-B\n",
+        "restored_key": "40fd58b4e144837482faae69e8e2ebd04964b6e9d15286c00c15c16acd90ee41",
+        "skipped_as_fresh": false,
+        "cache_miss": false
+      }
+    },
+    "content_freshness": {
+      "initial": {
+        "output": "edition-A\n",
+        "restored_key": null,
+        "skipped_as_fresh": false,
+        "cache_miss": false
+      },
+      "unchanged_repeat": {
+        "output": "edition-A\n",
+        "restored_key": null,
+        "skipped_as_fresh": true,
+        "cache_miss": false
+      },
+      "edit": {
+        "same_size": true,
+        "same_mtime": true,
+        "same_inode": true,
+        "ctime_changed": true
+      },
+      "after_edit_with_existing_output": {
+        "output": "edition-B\n",
+        "restored_key": null,
+        "skipped_as_fresh": false,
+        "cache_miss": false
+      }
+    }
+  }
+}
