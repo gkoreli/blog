@@ -1,0 +1,139 @@
+{
+  "system": "Darwin",
+  "kernel": "27.2.0",
+  "arch": "arm64",
+  "versions": {
+    "previous": {
+      "binary": {
+        "version": "2026.12.3 macos-arm64 (2026-12-04)",
+        "sha256": "ab31c418030fe7d384d7bdf78917e6acd63f130eb9129879dea2cbb394481dc2"
+      },
+      "same_bytes_content_freshness": {
+        "content_freshness": true,
+        "source_changes": false,
+        "initial": {
+          "output": "edition-A\n",
+          "post_run_source": "edition-A\n",
+          "mtime_changed": true,
+          "declined_to_store_changed_source": true,
+          "restored_key": null,
+          "body_runs": 1
+        },
+        "rerun_after_output_removal": {
+          "output": "edition-A\n",
+          "post_run_source": "edition-A\n",
+          "mtime_changed": true,
+          "declined_to_store_changed_source": true,
+          "restored_key": null,
+          "body_runs": 2
+        }
+      },
+      "same_bytes_default_freshness": {
+        "content_freshness": false,
+        "source_changes": false,
+        "initial": {
+          "output": "edition-A\n",
+          "post_run_source": "edition-A\n",
+          "mtime_changed": true,
+          "declined_to_store_changed_source": true,
+          "restored_key": null,
+          "body_runs": 1
+        },
+        "rerun_after_output_removal": {
+          "output": "edition-A\n",
+          "post_run_source": "edition-A\n",
+          "mtime_changed": true,
+          "declined_to_store_changed_source": true,
+          "restored_key": null,
+          "body_runs": 2
+        }
+      },
+      "changed_bytes_content_freshness": {
+        "content_freshness": true,
+        "source_changes": true,
+        "initial": {
+          "output": "edition-A\n",
+          "post_run_source": "edition-B\n",
+          "mtime_changed": true,
+          "declined_to_store_changed_source": true,
+          "restored_key": null,
+          "body_runs": 1
+        },
+        "rerun_after_output_removal": {
+          "output": "edition-A\n",
+          "post_run_source": "edition-B\n",
+          "mtime_changed": true,
+          "declined_to_store_changed_source": true,
+          "restored_key": null,
+          "body_runs": 2
+        }
+      }
+    },
+    "current": {
+      "binary": {
+        "version": "2026.12.6 macos-arm64 (2026-12-09)",
+        "sha256": "ce877812153add3e39f0263480e6f28629fd49716716d6d114759a4cc5232860"
+      },
+      "same_bytes_content_freshness": {
+        "content_freshness": true,
+        "source_changes": false,
+        "initial": {
+          "output": "edition-A\n",
+          "post_run_source": "edition-A\n",
+          "mtime_changed": true,
+          "declined_to_store_changed_source": false,
+          "restored_key": null,
+          "body_runs": 1
+        },
+        "rerun_after_output_removal": {
+          "output": "edition-A\n",
+          "post_run_source": "edition-A\n",
+          "mtime_changed": false,
+          "declined_to_store_changed_source": false,
+          "restored_key": "37e80bfcf1c2ffb5d2bc0d71bd4de3cb122b691dc621f8994546ce3adf1c7456",
+          "body_runs": 1
+        }
+      },
+      "same_bytes_default_freshness": {
+        "content_freshness": false,
+        "source_changes": false,
+        "initial": {
+          "output": "edition-A\n",
+          "post_run_source": "edition-A\n",
+          "mtime_changed": true,
+          "declined_to_store_changed_source": true,
+          "restored_key": null,
+          "body_runs": 1
+        },
+        "rerun_after_output_removal": {
+          "output": "edition-A\n",
+          "post_run_source": "edition-A\n",
+          "mtime_changed": true,
+          "declined_to_store_changed_source": true,
+          "restored_key": null,
+          "body_runs": 2
+        }
+      },
+      "changed_bytes_content_freshness": {
+        "content_freshness": true,
+        "source_changes": true,
+        "initial": {
+          "output": "edition-A\n",
+          "post_run_source": "edition-B\n",
+          "mtime_changed": true,
+          "declined_to_store_changed_source": true,
+          "restored_key": null,
+          "body_runs": 1
+        },
+        "rerun_after_output_removal": {
+          "output": "edition-A\n",
+          "post_run_source": "edition-B\n",
+          "mtime_changed": true,
+          "declined_to_store_changed_source": true,
+          "restored_key": null,
+          "body_runs": 2
+        }
+      }
+    }
+  }
+}

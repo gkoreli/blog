@@ -52,6 +52,10 @@ The advice still fits the findings. The manuscript matches preview SHA-256 `ac85
 
 The 08:00 Pacific target passed during the publication hold. The Monday morning check found the publisher `disabled_manually`, an empty manifest, and zero November 30 runs for workflow `408698342`. The candidate route returned 404. The OSS Radar archive and RSS returned 200 and listed #17. The reviewed #18 manuscript still matched its preview. [Hosted runs](https://github.com/gkoreli/blog/actions/workflows/november-publication.yml) · [Archive](https://gkoreli.com/oss-radar) · [RSS](https://gkoreli.com/feed.xml).
 
+## December 11 mise follow-up
+
+The release comparison confirmed that mise v2026.12.6 can store an artifact after an identical source rewrite with content freshness enabled. The fix operates after task execution, so the reviewed advice about declared inputs and freshness still applies. [Source rewrite comparison](mise/README.md#december-11-source-rewrite-comparison).
+
 ## Next bounded action
 
 A catch-up needs an approved publication time. Recheck consequential upstream changes and the current build inputs before using the release procedure for the actual publication date. [Queue and recovery procedure](../../../scheduled/README.md).
