@@ -1,0 +1,60 @@
+[
+  {
+    "caller": "esc",
+    "counterexample": null,
+    "state": "forgot",
+    "contract": "none",
+    "theorem": "accepted",
+    "verdict_exit": 0
+  },
+  {
+    "caller": "esc",
+    "counterexample": null,
+    "state": "forgot",
+    "contract": "feed-only",
+    "theorem": "accepted",
+    "verdict_exit": 0
+  },
+  {
+    "caller": "esc",
+    "counterexample": [
+      27,
+      92,
+      2,
+      0
+    ],
+    "state": "forgot",
+    "contract": "pair",
+    "theorem": "rejected",
+    "verdict_exit": null
+  },
+  {
+    "caller": "esc",
+    "counterexample": null,
+    "state": "preserved",
+    "contract": "pair",
+    "theorem": "accepted",
+    "verdict_exit": 2
+  },
+  {
+    "caller": "ab",
+    "counterexample": [
+      27,
+      92,
+      2,
+      0
+    ],
+    "state": "forgot",
+    "contract": "pair",
+    "theorem": "rejected",
+    "verdict_exit": null
+  },
+  {
+    "caller": "ab",
+    "counterexample": null,
+    "state": "preserved",
+    "contract": "pair",
+    "theorem": "accepted",
+    "verdict_exit": 0
+  }
+]

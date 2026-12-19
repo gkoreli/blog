@@ -1,0 +1,197 @@
+{
+  "parsers": [
+    "scalar",
+    "word8",
+    "simd16",
+    "simd32"
+  ],
+  "fixtures": {
+    "empty": {
+      "bytes": 0,
+      "events": 0,
+      "digest": 2166136261,
+      "one_split_cases": 0,
+      "event_dumps": 1
+    },
+    "dense": {
+      "bytes": 35,
+      "events": 11,
+      "digest": 488723918,
+      "one_split_cases": 36,
+      "event_dumps": 38
+    },
+    "cancel": {
+      "bytes": 16,
+      "events": 7,
+      "digest": 843252436,
+      "one_split_cases": 0,
+      "event_dumps": 2
+    },
+    "ranges": {
+      "bytes": 18,
+      "events": 6,
+      "digest": 926291834,
+      "one_split_cases": 0,
+      "event_dumps": 2
+    },
+    "strings": {
+      "bytes": 20,
+      "events": 4,
+      "digest": 2980326793,
+      "one_split_cases": 0,
+      "event_dumps": 2
+    },
+    "text": {
+      "bytes": 26,
+      "events": 1,
+      "digest": 520914444,
+      "one_split_cases": 0,
+      "event_dumps": 2
+    },
+    "adversarial": {
+      "bytes": 123847,
+      "events": 8539,
+      "digest": 2463170776,
+      "one_split_cases": 0,
+      "event_dumps": 8
+    },
+    "gcc.bin": {
+      "bytes": 50096,
+      "events": 2940,
+      "digest": 4273599233,
+      "one_split_cases": 0,
+      "event_dumps": 8
+    },
+    "git-diff.bin": {
+      "bytes": 76890,
+      "events": 6483,
+      "digest": 3527707960,
+      "one_split_cases": 0,
+      "event_dumps": 8
+    },
+    "nano.bin": {
+      "bytes": 47187,
+      "events": 10386,
+      "digest": 4246641529,
+      "one_split_cases": 0,
+      "event_dumps": 8
+    }
+  },
+  "per_parser": {
+    "event_dumps": 79,
+    "events_compared": 227238,
+    "timed_checks": 20
+  },
+  "inputs": {
+    "git-diff": {
+      "bytes": 76890,
+      "sha256": "d61426afcb08f0d3980ffecba6d078750664897b40c03217284041e2798eeee0",
+      "events": 6483,
+      "digest": 3527707960
+    },
+    "gcc": {
+      "bytes": 50096,
+      "sha256": "047edb45e60df36abee719818705679316e2f6fe012859eb188d0a15dd786b53",
+      "events": 2940,
+      "digest": 4273599233
+    },
+    "nano": {
+      "bytes": 47187,
+      "sha256": "8d4a90e00a5bf9a89e2bd1351e09e298c9476398614ed4041c773c2d0afa9343",
+      "events": 10386,
+      "digest": 4246641529
+    },
+    "grep-color": {
+      "bytes": 146641,
+      "sha256": "e47f07423c264f940d74d5001394c09c3d8c48424aa83a8b8bdc373c7c05fae0",
+      "events": 17308,
+      "digest": 3205361063
+    },
+    "grep-plain": {
+      "bytes": 106277,
+      "sha256": "410fd3ebd4ab99f742f6c5ba929159cf44c11a91a49d7c980db9e5041007a212",
+      "events": 2871,
+      "digest": 197036045
+    },
+    "git-plain": {
+      "bytes": 65598,
+      "sha256": "acf82dafa5f42891ba609e0e6b4df4f22ae7674fafbfe2c26b9c28c358316e03",
+      "events": 3171,
+      "digest": 1781863171
+    },
+    "gcc-color": {
+      "bytes": 82856,
+      "sha256": "c3aab73e0e7e6cddaaba284c603943f9ecc42cbadb5c1646a69cd90b64a2342d",
+      "events": 14840,
+      "digest": 3193483484
+    },
+    "git-diff-pty": {
+      "bytes": 76890,
+      "sha256": "d61426afcb08f0d3980ffecba6d078750664897b40c03217284041e2798eeee0",
+      "events": 6483,
+      "digest": 3527707960,
+      "packed": {
+        "bytes": 77482,
+        "sha256": "bec022b7b49f3b1a7648a3dfbb2abf520e98d7c9fadee52b7342c11b42f0e72e"
+      }
+    },
+    "gcc-pty": {
+      "bytes": 50096,
+      "sha256": "047edb45e60df36abee719818705679316e2f6fe012859eb188d0a15dd786b53",
+      "events": 2940,
+      "digest": 4273599233,
+      "packed": {
+        "bytes": 50922,
+        "sha256": "981b9e21ff92785a1000bee2754d2d83fe84dcc13e1587b6e6971b4fa18a4996"
+      }
+    },
+    "nano-pty": {
+      "bytes": 47187,
+      "sha256": "8d4a90e00a5bf9a89e2bd1351e09e298c9476398614ed4041c773c2d0afa9343",
+      "events": 10386,
+      "digest": 4246641529,
+      "packed": {
+        "bytes": 50367,
+        "sha256": "f23e59d365eed782eb0ff00d804e35b0b427e6a988ca392c6e280e541908a76a"
+      }
+    }
+  },
+  "extra_per_parser": {
+    "event_dumps": 8,
+    "events_compared": 76380
+  },
+  "executables": {
+    "scalar": {
+      "bytes": 224432,
+      "sha256": "d3e694ee392d73380120f2b786ad067b209034d925edff3a07e09fbc98128e47"
+    },
+    "word8": {
+      "bytes": 228672,
+      "sha256": "77564184a3075cd19a4561a4074842f0c2192d877697d2afd8112e5572f3b0b6"
+    },
+    "simd16": {
+      "bytes": 224432,
+      "sha256": "33ac7a0d9f31c8f7b6dfa50f6cd9f21bbba637ea4c16284ed16cc678f4f81be9"
+    },
+    "simd32": {
+      "bytes": 220336,
+      "sha256": "c1cd84d23ac464531804b774bf7fdd0529ed90bc3b595fc789774f4b02842d1e"
+    }
+  },
+  "lanes": {
+    "bytes": 286720,
+    "sha256": "5c4fbdc571513850ce4a871916f7dbf62b4149b17c2c78c36ab8b0debd519f21",
+    "counts": {
+      "286720": 18495,
+      "35": 18495,
+      "32": 18495,
+      "17": 18495,
+      "9": 18495,
+      "7": 18495,
+      "1": 18495
+    }
+  },
+  "pinned_cpu": 3,
+  "rounds": 12,
+  "seed": 63310
+}

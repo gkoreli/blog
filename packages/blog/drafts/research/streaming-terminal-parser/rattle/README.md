@@ -52,6 +52,34 @@ I wrote a [two-byte state machine](osc/src/main.rt). The [contract](osc/specs/Li
 
 The [checked executable](runs/osc.json) returned 2, the code for a finished string, on that split. I [cleared the state between calls](osc_check.py). The unchecked program returned 0, meaning it wanted more bytes. Rattle rejected the proof for `pair` before the final build.
 
+## How did the prover find the bug?
+
+I changed the only call in `main` to `pair(65, 66)`, the letters A and B. I removed the assertion about its answer. The prover still singled out **27 followed by 92**, ESC followed by a backslash. It expected state 2 and the code produced 0. Running the program on A and B would never reveal this.
+
+I had supplied the rule. Rattle supplied a failing input. To separate those contributions, I [varied which contracts I gave it](implicit.py) and reran the theorem and verdict steps. In all six cases I left the return value of `main` unspecified.
+
+| State between calls | Behavior specified | Only call in main | Outcome |
+|---|---|---|---|
+| Forgotten | None | ESC and backslash | Accepted, exited 0 |
+| Forgotten | One byte | ESC and backslash | Accepted, exited 0 |
+| Forgotten | One byte and the pair | ESC and backslash | Rejected, found 27 and 92 |
+| Preserved | One byte and the pair | ESC and backslash | Accepted, exited 2 |
+| Forgotten | One byte and the pair | A and B | Rejected, found 27 and 92 |
+| Preserved | One byte and the pair | A and B | Accepted, exited 0 |
+
+[Recorded results](runs/implicit.json). Each counterexample lists the first byte, second byte, required state and actual state. The driver checks those values after reading the diagnostic.
+
+A caller can supply either `true` or `false` for the previous ESC flag. The function that consumes a single byte can do its job perfectly even when the caller passes the wrong flag. So I gave the function that consumes **two** bytes its own obligation.
+
+```rust
+pub fn pair(a: u8, b: u8) -> u8
+    ensures { result ≡ specs.pair a b }
+```
+
+The [rule](osc/specs/Lib.antt) asks directly whether the first byte was ESC. The [implementation](osc/src/main.rt) reconstructs that information from the state returned by the first call. Passing `false` unconditionally makes those descriptions disagree. The [proof](osc/proofs/Lib.antt) asks `grind_qf` to prove they agree for every pair of bytes. This tactic searches for proofs using equality and arithmetic. Here it produced a concrete counterexample. In general a failed proof can also mean the tactic needs help.
+
+[Anthropic's guide](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md) explains the proof steps. If you've used [TLA+](https://lamport.azurewebsites.net/tla/tla.html), the familiar part is spelling out what must hold across state transitions. TLA+ lets you write and check a model of a system. Rattle attaches a contract to a function and checks the compiler's intermediate representation of its body.
+
 ## One parser, two compilers
 
 Rattle's Rust dialect accepted [the original Rust file](../parser.rs) and the [same patch](../scan-rust.patch) that I had used for rustc. I passed both .rs files straight to the compiler. The patch replaces the iterator with an index and scans through a run of ordinary text before returning to the state machine. It changes two things at once. The experiment cannot tell us which compiler optimization explains the difference.
@@ -90,6 +118,26 @@ For each of the two edit patterns I ran six modes on both CPUs. Each mode got a 
 
 The resident compiler stays alive and updates an existing executable. Its first build is much slower and it reserves a larger file. The rustc incremental mode reuses a disk cache in a fresh process. These are different workflows. I used prebuilt standard libraries throughout and compiled one small file, with no Cargo or Bazel startup. All edits here have proofs off. The optimization level and runtime checks differ by mode. The 100 ms and 10× figures in the project README are goals.
 
+## How much speed was left?
+
+The earlier scan advanced one byte at a time. I [changed the scanner](widen.py) to check 8 bytes in an integer or 16 or 32 bytes with SIMD. A mask marks the control bytes. The loop stops at the first marked byte, skips a clean block, and leaves the short tail to the old loop. The dispatcher and event digest stay the same.
+
+[Throughput and request timings](WIDTH.md) · [Replay driver](replay_wide.py) · [Audit](width_report.py)
+
+| Observed PTY reads | 16-byte speedup, CPU 8 | CPU 3 | 32-byte speedup, CPU 8 | CPU 3 |
+|---|---:|---:|---:|---:|
+| Git diff | 2.43× | 2.40× | 2.19× | 2.30× |
+| GCC warnings | 4.25× | 3.96× | 3.20× | 3.19× |
+| nano redraws | 1.10× | 1.05× | 1.05× | 0.99× |
+
+In the first experiment the 32-byte loop led the colored diff at 4 KiB. At the [observed read sizes](../READS.md) the 16-byte loop led on each CPU. A 32-byte scan needs at least 32 bytes left in the current read. The median nano read held only 18. For this mix I'd try the 16-byte path first.
+
+All four builds used Rattle with `-O3 --no-fallback --unproved`. The proof examples do not cover these changes. I timed 12 rounds on 12 scenarios with four builds and two logical CPUs, 1,152 processes. Within each group of four rounds, each build occupied each position once per scenario. The earlier warmup, byte counts and digest checks still apply. I added a check that places every byte value at each of 32 positions in a text run, repeated across seven chunk sizes. Each build matched 18,495 events per pass. Observed reads include a schedule reader and exclude the time between reads. The new driver and shared host make the scalar control from this run the right baseline.
+
+I also [timed 512 requests](latency.py) to resident compiler processes. Each pair tried the same change with one and two compiler threads pinned to the same logical CPU. The driver reversed startup order in the second block and checked the output on a colored diff and empty input after each request. With no file change the medians ranged from 0.15 to 0.18 ms. Replacing the loop took 6.77–7.55 ms. One thread had a slightly lower median for the loop change in these runs. We didn't test multiple cores or establish a minimum compilation time.
+
+I [repeated the whole procedure from a clean directory](repeat/WIDTH.md). All four binary hashes and all input hashes matched. On the observed Git reads the 16-byte path gave 2.24× and 2.37× the scalar throughput. On GCC the gains were 4.06× and 3.87×. On nano they shrank to 1.02× and 1.07×. The fastest width at 4 KiB differed between runs on one CPU. I'd base a choice on the read sizes an application actually sees. Across these two experiments I collected 2,304 warmed samples and 1,024 compiler requests.
+
 ## What I had to trust
 
 The [source bootstrap](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md#building-from-source) calls for 32 GiB of RAM. This machine had 9.73 GiB. I extracted the compiler from two unofficial packages, [CS21B043](https://github.com/CS21B043/rattle-bench/releases/tag/rattle-3237c1496) and [Decryptu](https://github.com/Decryptu/rattle-prebuilt/releases/tag/build-3237c1496). Both files matched byte for byte. The SHA-256 of the compiler was `f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0`. This comparison cannot authenticate either publisher or establish that the binary corresponds to the source.
@@ -103,12 +151,15 @@ To audit the committed timing rows, run this from the directory containing this 
 ```sh
 python3 report.py | diff -u RESULTS.md -
 python3 audit_proofs.py
+python3 width_report.py | diff -u WIDTH.md -
+(cd repeat && python3 ../width_report.py | diff -u WIDTH.md -)
 ```
 
 The [reproduction script](reproduce.sh) expects a full clone of this blog including [the search fixture](https://github.com/gkoreli/blog/commit/92740a2baf70e834fc6d0b9aed4c88f2686a1cba). Set `RATTLE_SRC` to a clean checkout of the [upstream revision](https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56) and `RATTLE_BIN` to a compiler you trust with the recorded hash. The script downloads nothing. Use an isolated x86-64 Linux machine with AVX2, user namespaces, util-linux, bubblewrap, GNU binutils, mawk, Python 3.13 at /usr/bin/python3, a standalone rustc sysroot and the [capture tools](../README.md#inspect-or-repeat). Set TMPDIR to a filesystem with several GiB free. The timing matrix assumes logical CPUs 8 and 3. Every command prints a new temporary directory and leaves it available for inspection.
 
 ```sh
 bash reproduce.sh bytes       # Classifier and OSC verdicts plus deliberate errors
+bash reproduce.sh width       # Wider scans and resident compiler requests
 bash reproduce.sh smoke       # Seven streams, four builds and correctness checks
 bash reproduce.sh runtime     # Paired replays and build latency
 bash reproduce.sh scanners    # Seven application theorem checks against core contracts

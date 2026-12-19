@@ -152,7 +152,9 @@ In Rattle I put the expected answer, 1, in a separate contract on the program th
 
 I also tried a bug that only shows up across reads. The first chunk held A. The next started with DEL. A scanner that forgets to add the first chunk's length reports offset 0. Rattle rejected that edit against a rule that covers every pair of byte slices. The corrected two-chunk program and the earlier program with the altered rule and expectation both passed Rattle's final machine-code check. They returned 1 and 3 respectively.
 
-I tried one state transition too. Inside a terminal control string called OSC, ESC followed by a backslash can end the string. I put the two bytes in separate reads. Clearing the pending ESC between reads left the program waiting for more input. Rattle rejected that change. A proof for this pair still leaves the full parser's event stream to the test suite.
+I tried one state transition too. Inside a terminal control string called OSC, ESC followed by a backslash can end the string. I put the two bytes in separate reads. Clearing the pending ESC between reads left the program waiting for more input. Rattle rejected that change. I removed the expected result and changed the only example to the letters A and B. The prover still found the exact bytes that would fail, 27 and 92.
+
+How did it know? I'd specified that the pair must act as if the parser had seen both bytes together. When I [kept only the rule for each byte](https://github.com/gkoreli/blog/blob/main/packages/blog/drafts/research/streaming-terminal-parser/rattle/README.md#how-did-the-prover-find-the-bug), Rattle accepted the bug. The one-byte function behaved correctly. Its caller had given it the wrong history.
 
 I would let an agent optimize the implementation against a fixed contract. If it needs to change what counts as a control byte, that deserves a separate review. A three-byte example with an independently chosen answer earned its place next to the proof.
 

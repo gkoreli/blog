@@ -4,8 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 mode=${1:-runtime}
 case "$mode" in
-    runtime|bytes|scanners|verdict|smoke) ;;
-    *) echo "Choose runtime, bytes, scanners, verdict or smoke." >&2; exit 2 ;;
+    runtime|bytes|scanners|verdict|smoke|width) ;;
+    *) echo "Choose runtime, bytes, scanners, verdict, width or smoke." >&2; exit 2 ;;
 esac
 src=$(realpath "${RATTLE_SRC:?Set RATTLE_SRC to Anthropic repository root}")
 exe=$(realpath "${RATTLE_BIN:?Set RATTLE_BIN to the Rattle executable}")
@@ -17,7 +17,7 @@ echo "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  $exe" | 
 run=$(mktemp -d)
 echo "Working directory $run"
 cp -R ./*.py allbytes prefix split osc "$run/"
-cp ../{check,capture,pairs,holdout,bench}.py ../parser.rs ../scan-rust.patch ../meter.c "$run/"
+cp ../{check,capture,pairs,holdout,bench}.py ../read-sizes.json ../parser.rs ../scan-rust.patch ../meter.c "$run/"
 cd "$run"
 mkdir -p bin extra build runs
 
@@ -32,7 +32,7 @@ box() {
         -- /usr/bin/python3 "$@"
 }
 
-if [[ $mode == runtime || $mode == smoke ]]; then
+if [[ $mode == runtime || $mode == width || $mode == smoke ]]; then
     python3 capture.py
     python3 pairs.py
     cp build/pairs/*.bin extra/
@@ -49,6 +49,14 @@ PY
     cp scan.rs build/scan.rs
     rustc -O --edition=2024 -Cstrip=symbols build/scan.rs -o bin/rust-scan
     box library.py
+    if [[ $mode == width ]]; then
+        box widen.py
+        for cpu in 8 3; do box latency.py "$cpu"; done
+        for cpu in 8 3; do box replay_wide.py "$cpu"; done
+        box width_report.py >WIDTH.md
+        echo "Results in $run/WIDTH.md"
+        exit 0
+    fi
     box prepare.py
     if [[ $mode == smoke ]]; then
         box -c "import compare; print(compare.verify())"
@@ -67,6 +75,7 @@ else
     if [[ $mode == bytes ]]; then
         box bytecheck.py
         box osc_check.py
+        box implicit.py
     else
         box -c 'import theorems; theorems.library("core","contracts")'
         if [[ $mode == scanners ]]; then

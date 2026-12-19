@@ -47,3 +47,18 @@ assert osc["checked_exit"] == 2 and osc["dropped_esc"] == {
 }
 assert len(osc["sha256"]) == 64
 print("Both scanner passes agree. The OSC pair distinguished completion from a missing ESC.")
+implicit = json.loads((runs / "implicit.json").read_text())
+assert [(r["state"], r["contract"], r["caller"], r["verdict_exit"]) for r in implicit] == [
+    ("forgot", "none", "esc", 0),
+    ("forgot", "feed-only", "esc", 0),
+    ("forgot", "pair", "esc", None),
+    ("preserved", "pair", "esc", 2),
+    ("forgot", "pair", "ab", None),
+    ("preserved", "pair", "ab", 0),
+]
+for row in implicit:
+    if row["verdict_exit"] is None:
+        assert row["counterexample"] == [27, 92, 2, 0] and row["theorem"] == "rejected"
+    else:
+        assert row["counterexample"] is None and row["theorem"] == "accepted"
+print("The failing byte pair was the same for both callers.")
