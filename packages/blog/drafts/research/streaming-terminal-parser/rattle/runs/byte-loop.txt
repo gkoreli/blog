@@ -1,0 +1,59 @@
+3000:	48 83 ec 18          	sub    $0x18,%rsp
+    3004:	49 3b e7             	cmp    %r15,%rsp
+    3007:	0f 8c a3 02 00 00    	jl     32b0 <_overflow>
+    300d:	48 89 5c 24 10       	mov    %rbx,0x10(%rsp)
+    3012:	48 89 6c 24 08       	mov    %rbp,0x8(%rsp)
+    3017:	33 db                	xor    %ebx,%ebx
+    3019:	80 fb 20             	cmp    $0x20,%bl
+    301c:	73 33                	jae    3051 <app::main+0x51>
+    301e:	33 ed                	xor    %ebp,%ebp
+    3020:	48 8b fb             	mov    %rbx,%rdi
+    3023:	e8 48 00 00 00       	call   3070 <app::control>
+    3028:	40 3a c5             	cmp    %bpl,%al
+    302b:	74 30                	je     305d <app::main+0x5d>
+    302d:	48 ff c3             	inc    %rbx
+    3030:	80 fb ff             	cmp    $0xff,%bl
+    3033:	72 e4                	jb     3019 <app::main+0x19>
+    3035:	bf ff 00 00 00       	mov    $0xff,%edi
+    303a:	e8 31 00 00 00       	call   3070 <app::control>
+    303f:	84 c0                	test   %al,%al
+    3041:	b9 02 00 00 00       	mov    $0x2,%ecx
+    3046:	b8 00 00 00 00       	mov    $0x0,%eax
+    304b:	48 0f 45 c1          	cmovne %rcx,%rax
+    304f:	eb 11                	jmp    3062 <app::main+0x62>
+    3051:	80 fb 7f             	cmp    $0x7f,%bl
+    3054:	74 c8                	je     301e <app::main+0x1e>
+    3056:	bd 01 00 00 00       	mov    $0x1,%ebp
+    305b:	eb c3                	jmp    3020 <app::main+0x20>
+    305d:	b8 01 00 00 00       	mov    $0x1,%eax
+    3062:	48 8d 64 24 08       	lea    0x8(%rsp),%rsp
+    3067:	5d                   	pop    %rbp
+    3068:	5b                   	pop    %rbx
+    3069:	c3                   	ret
+    306a:	cc                   	int3
+    306b:	cc                   	int3
+    306c:	cc                   	int3
+    306d:	cc                   	int3
+    306e:	cc                   	int3
+    306f:	cc                   	int3
+
+0000000000003070 <app::control>:
+    3070:	40 80 ff 20          	cmp    $0x20,%dil
+    3074:	72 09                	jb     307f <app::control+0xf>
+    3076:	40 80 ff 7f          	cmp    $0x7f,%dil
+    307a:	74 03                	je     307f <app::control+0xf>
+    307c:	33 c0                	xor    %eax,%eax
+    307e:	c3                   	ret
+    307f:	b8 01 00 00 00       	mov    $0x1,%eax
+    3084:	c3                   	ret
+    3085:	cc                   	int3
+    3086:	cc                   	int3
+    3087:	cc                   	int3
+    3088:	cc                   	int3
+    3089:	cc                   	int3
+    308a:	cc                   	int3
+    308b:	cc                   	int3
+    308c:	cc                   	int3
+    308d:	cc                   	int3
+    308e:	cc                   	int3
+    308f:	cc                   	int3

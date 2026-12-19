@@ -1,0 +1,9 @@
+{
+  "checked_exit": 2,
+  "bytes": 63408,
+  "sha256": "d85ec2870d73df23ba0b669f67c788d21091df6ea6d0bad9aed1ae10f0669368",
+  "dropped_esc": {
+    "unchecked_exit": 0,
+    "rejected": "pair-returns"
+  }
+}

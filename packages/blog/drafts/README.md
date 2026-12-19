@@ -2,7 +2,7 @@
 
 ## New active writing
 
-- **December 19, 2026 · Engineering draft** — [When Bun AOT Stops Beating the JIT](research/streaming-terminal-parser/article.md) compares a streaming terminal parser on Bun, Node, scriptc, Go and Rust. [Research and reproduction](research/streaming-terminal-parser/README.md) · [Timing tables](research/streaming-terminal-parser/RESULTS.md) · [Observed read sizes](research/streaming-terminal-parser/READS.md). Unpublished.
+- **December 19, 2026 · Engineering draft** — [When Bun AOT Stops Beating the JIT](research/streaming-terminal-parser/article.md) compares a streaming terminal parser on Bun, Node, scriptc, Go and Rust. A [Rattle follow-up](research/streaming-terminal-parser/rattle/README.md) tests the same Rust files with a second compiler and tries to prove the scanner correct. [Research and reproduction](research/streaming-terminal-parser/README.md) · [Timing tables](research/streaming-terminal-parser/RESULTS.md) · [Observed read sizes](research/streaming-terminal-parser/READS.md). Unpublished.
 
 - **November 30 OSS Radar preparation target:** [#18 — When a File Looks Unchanged](research/oss-radar-18/article.md) draws on file reuse trials in mise, Dagger, and restic. The [reviewed candidate](research/oss-radar-18/candidate-preview-2026-11-26.json) includes a released-version restore comparison and passed its isolated preview. [Research and pre-release check](research/oss-radar-18/README.md).
 

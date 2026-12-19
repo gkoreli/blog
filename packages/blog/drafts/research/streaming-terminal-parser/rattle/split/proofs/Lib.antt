@@ -1,0 +1,16 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.core.specs.Lemmas.Auto use auto
+from RattleGenerated.Prelude use List, ℕ, [], ◌∷◌, ◌++◌, ◌+◌, cond, eqb, ◌≡◌, length, ◌≤◌
+from Rattle.app.specs use prefix
+
+pub bound : (xs : List ℕ) → prefix xs ≤ length xs
+bound [] = grind
+bound (x ∷ xs) = grind (bound xs)
+
+pub joined : (xs ys : List ℕ) → prefix (xs ++ ys) ≡ cond (eqb (prefix xs) (length xs)) (prefix xs + prefix ys) (prefix xs)
+joined [] ys = grind
+joined (x ∷ xs) ys = grind (joined xs ys)
+
+pub ruleset default_tactic = (auto, bound, joined)

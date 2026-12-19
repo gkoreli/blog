@@ -1,0 +1,37 @@
+#![targets("x86_64-linux")]
+#![total]
+
+// While inside OSC, 0 means more data, 1 a pending ESC, 2 done, 3 cancelled.
+#[inline(never)]
+pub fn feed(after_esc: bool, b: u8) -> u8
+    ensures { result ≡ specs.step after_esc b }
+{
+    if b == 24 || b == 26 {
+        3
+    } else if (after_esc && b == 92) || b == 7 {
+        2
+    } else if b == 27 {
+        1
+    } else {
+        0
+    }
+}
+
+// Start inside an OSC with no pending ESC. Stop on the first terminal outcome.
+#[inline(never)]
+pub fn pair(a: u8, b: u8) -> u8
+    ensures { result ≡ specs.pair a b }
+{
+    let state = feed(false, a);
+    if state >= 2 {
+        state
+    } else {
+        feed(state == 1, b)
+    }
+}
+
+fn main() -> u8
+    ensures { result ≡ 2 }
+{
+    pair(27, 92)
+}

@@ -1,0 +1,35 @@
+#![targets("x86_64-linux")]
+#![total]
+
+pub fn scan(bytes: &[u8]) -> usize
+    ensures { result ≡ specs.prefix bytes.now }
+{
+    let mut i: usize = 0;
+    let mut rest = bytes;
+    'tail: while rest.len() != 0 {
+        let b = rest[0];
+        if b < 32 || b == 127 {
+            return i;
+        }
+        i += 1;
+        rest = rest.split_at(1).1;
+    }
+    i
+}
+
+pub fn across(a: &[u8], b: &[u8]) -> usize
+    ensures { result ≡ specs.prefix (a.now ++ b.now) }
+{
+    let n = scan(a);
+    if n == a.len() {
+        n + scan(b)
+    } else {
+        n
+    }
+}
+
+fn main() -> u8
+    ensures { result ≡ 1 }
+{
+    across(&[65u8], &[127u8, 66]) as u8
+}

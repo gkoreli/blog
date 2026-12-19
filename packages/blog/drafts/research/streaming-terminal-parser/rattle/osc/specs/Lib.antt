@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use ℕ, Bool, cond, eqb
+from std.Bool use ◌||◌, ◌&&◌
+
+abbrev pub step : Bool → ℕ → ℕ
+step esc b =
+  cond (eqb b 7 || (esc && eqb b 92)) 2
+    (cond (eqb b 24 || eqb b 26) 3 (cond (eqb b 27) 1 0))
+
+abbrev pub pair : ℕ → ℕ → ℕ
+pair a b =
+  cond (eqb a 7) 2
+    (cond (eqb a 24 || eqb a 26) 3 (step (eqb a 27) b))

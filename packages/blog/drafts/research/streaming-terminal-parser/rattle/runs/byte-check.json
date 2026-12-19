@@ -1,0 +1,38 @@
+{
+  "runs": [
+    {
+      "exit": 0,
+      "bytes": 63376,
+      "sha256": "f398ce3fb220f05465211f61e342424e1bd6484fe6c44a235fd8d5c1d492e33e",
+      "seconds": {
+        "bodies": 0.005,
+        "theorem": 1.236,
+        "verdict": 0.664
+      }
+    },
+    {
+      "exit": 0,
+      "bytes": 63376,
+      "sha256": "f398ce3fb220f05465211f61e342424e1bd6484fe6c44a235fd8d5c1d492e33e",
+      "seconds": {
+        "bodies": 0.004,
+        "theorem": 1.142,
+        "verdict": 0.705
+      }
+    },
+    {
+      "exit": 0,
+      "bytes": 63376,
+      "sha256": "f398ce3fb220f05465211f61e342424e1bd6484fe6c44a235fd8d5c1d492e33e",
+      "seconds": {
+        "bodies": 0.004,
+        "theorem": 1.08,
+        "verdict": 0.747
+      }
+    }
+  ],
+  "omitted_del": {
+    "unchecked_exit": 1,
+    "rejected": "control-returns"
+  }
+}

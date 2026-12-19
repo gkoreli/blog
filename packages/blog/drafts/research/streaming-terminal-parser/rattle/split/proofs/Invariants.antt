@@ -1,0 +1,13 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.app.crate.given use scan-given
+from Rattle.app.specs use prefix
+from RattleGenerated.Prelude use length, ◌+◌, ◌≡◌
+
+abbrev pub scan {𝓁} : scan-given {𝓁, _}
+scan = record {
+  tail = λ now. (now.i + length now.rest.now ≡ length now.bytes.now) ×
+                  (now.i + prefix now.rest.now ≡ prefix now.bytes.now);
+  tail-measure = λ now. length now.rest;
+}

@@ -1,0 +1,23 @@
+#![targets("x86_64-linux")]
+#![total]
+
+#[inline(never)]
+pub fn control(b: u8) -> bool
+    ensures { result ≡ (ltb b 32 || eqb b 127) }
+{
+    b < 32 || b == 127
+}
+
+fn main() -> u8
+    ensures { result ≡ 0 }
+{
+    let mut b: u8 = 0;
+    'bytes: while b < 255 {
+        let text = b >= 32 && b != 127;
+        if control(b) == text {
+            return 1;
+        }
+        b += 1;
+    }
+    if control(255) { 2 } else { 0 }
+}

@@ -115,11 +115,26 @@ The difference between Bun modes was harder to call. With those same reads, the 
 
 If I were changing a long-lived terminal, I'd start by measuring the bytes that reach the parser and the time it takes to draw the result. A seven-microsecond difference that changes sign on a rerun gives me little reason to switch runtimes.
 
+## Same Rust source, different compiler
+
+I handed [Anthropic's Rattle](https://github.com/anthropics/rattle) the two Rust files I had already timed. It accepted both. I could change the compiler and leave every line of the parser alone.
+
+On the colored diff in 4 KiB chunks, rustc won all 18 pairs with the original loop. I switched both compilers to the version that skips a run of text. Rattle won all 18. These are median MB/s on two logical CPUs of the same VM.
+
+| Loop | rustc, CPU 8 | Rattle, CPU 8 | rustc, CPU 3 | Rattle, CPU 3 |
+|---|---:|---:|---:|---:|
+| Original | 750 | 674 | 743 | 670 |
+| Text scan | 1,257 | 1,529 | 1,281 | 1,528 |
+
+Both compilers benefited from the change. On the first run, the faster loop more than doubled Rattle's throughput and raised rustc's by two thirds. Changing the loop also took a median 7–8 ms to rebuild with Rattle already running. Starting a fresh development build took about 19 ms. Once I asked for optimization, rustc built the program faster.
+
+A [second set of experiments](https://github.com/gkoreli/blog/blob/main/packages/blog/drafts/research/streaming-terminal-parser/rattle/README.md) tested the compiler's other promise. Could it check a proof of what the scanner does?
+
 ## A proof can pass with the wrong answer
 
-[Anthropic's Rattle](https://github.com/anthropics/rattle) raised a harder question for this experiment. If I let a coding agent change the loop, which parts of the program should it be free to change?
+The timed Rattle executables used its Rust dialect with proofs off. To check the scanner I wrote a separate Rattle program. I wanted to know what would happen if I let a coding agent change both the loop and the rule it had to obey.
 
-Rattle's documented bootstrap needs 32 GiB of memory. This machine had under 10 GiB. [Blood](https://blood-lang.org/) had released tools, with the compiler still to come. Neither has a performance row here. I used [Verus](https://github.com/gkoreli/blog/blob/main/packages/blog/drafts/research/streaming-terminal-parser/verus/README.md) to check one property of the Rust scan and compiled that exact function into a separate parser.
+I used [Verus](https://github.com/gkoreli/blog/blob/main/packages/blog/drafts/research/streaming-terminal-parser/verus/README.md) to check one property of the Rust scan and compiled that exact function into a separate parser.
 
 Given a valid range, the scan must stop at the first control byte or the end of the range. Verus also checked that pausing at any one split and resuming gives the same boundary as scanning once. Its proof stops at the scanner source. The code that calls it, the remaining parser states and the machine code all sit outside that guarantee.
 
@@ -132,6 +147,12 @@ I tried the bytes `41 7f 42`. That's A, DEL, B. The expected stopping offset is 
 | Omit DEL from both loop and contract | Passed | 3 |
 
 The last version skipped the control byte and still passed the proof for every split.
+
+In Rattle I put the expected answer, 1, in a separate contract on the program that calls the scanner. Now when I removed DEL from both the loop and its specification, the scanner passed but the caller failed. I had to change that last expectation to 3 to get the wrong answer through.
+
+I also tried a bug that only shows up across reads. The first chunk held A. The next started with DEL. A scanner that forgets to add the first chunk's length reports offset 0. Rattle rejected that edit against a rule that covers every pair of byte slices. The corrected two-chunk program and the earlier program with the altered rule and expectation both passed Rattle's final machine-code check. They returned 1 and 3 respectively.
+
+I tried one state transition too. Inside a terminal control string called OSC, ESC followed by a backslash can end the string. I put the two bytes in separate reads. Clearing the pending ESC between reads left the program waiting for more input. Rattle rejected that change. A proof for this pair still leaves the full parser's event stream to the test suite.
 
 I would let an agent optimize the implementation against a fixed contract. If it needs to change what counts as a control byte, that deserves a separate review. A three-byte example with an independently chosen answer earned its place next to the proof.
 
@@ -147,4 +168,5 @@ I would let an agent optimize the implementation against a fixed contract. If it
 | [Bun AOT](https://bun.com/bun-aot-how) | Ahead-of-time compilation. Bun generates machine code before launch. The JIT compiles hot code during execution. |
 | [scriptc](https://github.com/vercel-labs/scriptc) | A second native TypeScript compiler that supports a narrower set of programs |
 | [XTerm control sequences](https://invisible-island.net/xterm/ctlseqs/ctlseqs.html) | Terminal syntax beyond the subset used here |
+| [Rattle builds and proofs](https://github.com/gkoreli/blog/blob/main/packages/blog/drafts/research/streaming-terminal-parser/rattle/README.md) | Same-source compiler comparison, deliberate bugs and machine-code checks |
 | [Proof and counterexamples](https://github.com/gkoreli/blog/blob/main/packages/blog/drafts/research/streaming-terminal-parser/verus/INTEGRATION.md) | The function Verus checked and what the caller must supply |

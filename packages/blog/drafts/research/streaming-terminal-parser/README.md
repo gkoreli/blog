@@ -9,6 +9,10 @@ Research for an unpublished [engineering article](article.md), December 19, 2026
 | [Observed read sizes, logical CPU 8](READS.md) | [Samples](results/reads.csv) | 648 | — |
 | [Read size repeat, logical CPU 3](repeat/READS.md) | [Samples](repeat/results/reads.csv) | 648 | — |
 
+## Rattle follow-up
+
+I later ran [Rattle and rustc on the same source](rattle/README.md). Changing the loop reversed which compiler won on the colored diff. The [paired replays and builds](rattle/RESULTS.md) have their own protocol and totals. The proof experiments use separate Rattle programs. The main tables above still describe the first study.
+
 ## What changed the result
 
 * In paired runs on the colored Git diff, Go led Rust by median throughput for the original loop. Rust led after both implementations learned to skip runs of text. The ordering also changed on [a search of the blog source](RESULTS.md#git-grep-on-the-public-blog-source).
@@ -38,7 +42,7 @@ node parser.ts build/example 32 0 0
 
 The [profile](SPEC.md) defines seven event kinds and the CLI protocol. The [workload notes](CAPTURES.md) explain the pseudo-terminals. The [source trail](SOURCES.md) covers terminal conventions, compiler behavior, Rattle and Blood.
 
-To run all experiments, start in this folder in a full clone containing [the pinned blog revision](https://github.com/gkoreli/blog/commit/92740a2baf70e834fc6d0b9aed4c88f2686a1cba). Run the suite in a temporary copy so your results stay separate. The helper prints the directory and leaves it intact.
+To repeat the original suite, start in this folder in a full clone containing [the pinned blog revision](https://github.com/gkoreli/blog/commit/92740a2baf70e834fc6d0b9aed4c88f2686a1cba). Run the suite in a temporary copy so your results stay separate. The helper prints the directory and leaves it intact.
 
 ```sh
 bash reproduce.sh

@@ -1,0 +1,6 @@
+from RattleGenerated.Prelude use List, ℕ, [], ◌∷◌, ◌+◌, cond
+from Rattle.core.specs.Text.Char use is_ascii_control
+
+abbrev pub prefix : List ℕ → ℕ
+prefix [] = 0
+prefix (b ∷ rest) = cond (is_ascii_control b) 0 (1 + prefix rest)

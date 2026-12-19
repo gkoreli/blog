@@ -1,0 +1,12 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+from Rattle.app.crate.needs use feed-returns-goal, pair-returns-goal, main-returns-goal
+
+pub feed-returns {𝓁} : feed-returns-goal {𝓁}
+feed-returns known = grind_qf
+
+pub pair-returns {𝓁} : pair-returns-goal {𝓁}
+pair-returns known = grind_qf
+
+pub main-returns {𝓁} : main-returns-goal {𝓁}
+main-returns known = grind_qf
