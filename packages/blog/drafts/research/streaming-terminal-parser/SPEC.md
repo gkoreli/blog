@@ -1,0 +1,13 @@
+# A streaming terminal tokenizer
+
+The input is bytes. Feed any number of consecutive chunks, including empty ones. Hold constant state across calls. Finish exactly once at EOF. Deliver events as (kind, exclusive absolute end offset). An event begins at the previous end, or zero. Each nonempty span points back into the source bytes. A consumer needing text or arguments must retain the relevant bytes. This measures framing, excludes UTF-8 decoding, CSI argument parsing, screen updates, rendering and PTY reads. The profile uses 7-bit escape introductions and opaque bytes above 127.
+
+* In ground, coalesce all consecutive bytes >=32 except DEL (127) into one TEXT (1), even across chunks. Flush before a control or at EOF. ESC (27) begins an escape. Other C0 bytes and DEL each produce CONTROL (2).
+* After ESC, '[' starts CSI, ']' starts OSC, and 'P', 'X', '^', '_' start a control string. Otherwise consume one byte and emit ESCAPE (3). An ESC here instead ends the previous token as INCOMPLETE (7) before the new ESC and begins another escape.
+* In CSI consume through the first byte in 64..126 inclusive and emit CSI (4). An ESC cancels it, as above. Other bytes stay in this span.
+* OSC (5) ends at BEL (7) or ST (ESC followed by backslash, byte 92). Other strings (6) end only at ST. Inside either string remember whether the previous byte was ESC, including across feeds. Consecutive ESC bytes leave that flag set. CAN (24) or SUB (26) immediately after ESC or during CSI or either string cancels the token, including that byte, and emits INCOMPLETE (7). In ground these are controls.
+* EOF flushes text and emits INCOMPLETE (7) for any open sequence. No empty tokens. This deliberately small recovery policy differs from a VT emulator.
+
+## Driver
+
+Invoke with FILE CHUNK REPS WARM. All numbers are decimal. Timed runs use positive CHUNK and REPS and nonnegative WARM. Read the file once into memory and process it in CHUNK-byte feeds, shortening the last chunk. Each pass resets the parser. On every event accumulate h = ((h XOR end) * 16777619 XOR kind) modulo 2^32, starting at 2166136261. Report the event count and final unsigned digest for the last pass. In addition, accumulate the sum of measured pass digests modulo 2^32 to keep the work observable. Warm for WARM passes before timing REPS passes with a monotonic clock. Print a single whitespace-delimited line with elapsed nanoseconds, event count, digest, sum. If REPS=0 use one pass, printing one `kind end` line per event for correctness. No output on stdout beyond that. A negative CHUNK means split the input just once after (-CHUNK - 1) bytes, including empty prefix and suffix, for tests. The harness uses files smaller than 2^31 bytes.

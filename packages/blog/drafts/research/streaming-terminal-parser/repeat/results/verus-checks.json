@@ -1,0 +1,82 @@
+{
+  "parsers": [
+    "verus-scan"
+  ],
+  "fixtures": {
+    "empty": {
+      "bytes": 0,
+      "events": 0,
+      "digest": 2166136261,
+      "one_split_cases": 0,
+      "event_dumps": 1
+    },
+    "dense": {
+      "bytes": 35,
+      "events": 11,
+      "digest": 488723918,
+      "one_split_cases": 36,
+      "event_dumps": 38
+    },
+    "cancel": {
+      "bytes": 16,
+      "events": 7,
+      "digest": 843252436,
+      "one_split_cases": 0,
+      "event_dumps": 2
+    },
+    "ranges": {
+      "bytes": 18,
+      "events": 6,
+      "digest": 926291834,
+      "one_split_cases": 0,
+      "event_dumps": 2
+    },
+    "strings": {
+      "bytes": 20,
+      "events": 4,
+      "digest": 2980326793,
+      "one_split_cases": 0,
+      "event_dumps": 2
+    },
+    "text": {
+      "bytes": 26,
+      "events": 1,
+      "digest": 520914444,
+      "one_split_cases": 0,
+      "event_dumps": 2
+    },
+    "adversarial": {
+      "bytes": 123847,
+      "events": 8539,
+      "digest": 2463170776,
+      "one_split_cases": 0,
+      "event_dumps": 8
+    },
+    "gcc.bin": {
+      "bytes": 50096,
+      "events": 2940,
+      "digest": 4273599233,
+      "one_split_cases": 0,
+      "event_dumps": 8
+    },
+    "git-diff.bin": {
+      "bytes": 76890,
+      "events": 6483,
+      "digest": 3527707960,
+      "one_split_cases": 0,
+      "event_dumps": 8
+    },
+    "nano.bin": {
+      "bytes": 47187,
+      "events": 10386,
+      "digest": 4246641529,
+      "one_split_cases": 0,
+      "event_dumps": 8
+    }
+  },
+  "per_parser": {
+    "event_dumps": 79,
+    "events_compared": 227238,
+    "timed_checks": 20
+  }
+}

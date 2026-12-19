@@ -1,0 +1,17 @@
+--- parser.rs
++++ parser.rs
+@@ -54 +54,3 @@
+-        for (index, &byte) in bytes.iter().enumerate() {
++        let mut index = 0;
++        while index < bytes.len() {
++            let byte = bytes[index];
+@@ -55,0 +58 @@
++            index += 1;
+@@ -58,0 +62,7 @@
++                        while index < bytes.len() {
++                            let next = bytes[index];
++                            if next < 32 || next == 127 {
++                                break;
++                            }
++                            index += 1;
++                        }

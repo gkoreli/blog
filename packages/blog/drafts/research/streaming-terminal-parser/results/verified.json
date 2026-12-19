@@ -1,0 +1,113 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "kernel": "6.18.64",
+  "arch": "x86_64",
+  "logical_cpus": 9,
+  "pinned_cpu": 8,
+  "versions": {
+    "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "go": "go version go1.27.5 linux/amd64",
+    "node": "v24.14.1",
+    "bun": "1.5.0+9749a871a",
+    "scriptc": "0.6.0",
+    "cc": "gcc (Debian 14.2.0-19) 14.2.0",
+    "git": "git version 2.56.1",
+    "nano": " GNU nano, version 8.4",
+    "python": "3.12.16"
+  },
+  "commands": {
+    "rust-fast": [
+      "build/rust-scan"
+    ],
+    "verus-scan": [
+      "build/verus-parser"
+    ]
+  },
+  "inputs": {
+    "gcc": {
+      "bytes": 50096,
+      "sha256": "047edb45e60df36abee719818705679316e2f6fe012859eb188d0a15dd786b53",
+      "events_by_kind": {
+        "1": 980,
+        "2": 1960
+      },
+      "digest": 4273599233
+    },
+    "git-diff": {
+      "bytes": 76890,
+      "sha256": "d61426afcb08f0d3980ffecba6d078750664897b40c03217284041e2798eeee0",
+      "events_by_kind": {
+        "4": 2862,
+        "1": 1507,
+        "2": 2114
+      },
+      "digest": 3527707960
+    },
+    "nano": {
+      "bytes": 47187,
+      "sha256": "8d4a90e00a5bf9a89e2bd1351e09e298c9476398614ed4041c773c2d0afa9343",
+      "events_by_kind": {
+        "4": 4360,
+        "3": 1670,
+        "1": 4099,
+        "2": 257
+      },
+      "digest": 4246641529
+    },
+    "git-plain": {
+      "bytes": 65598,
+      "sha256": "acf82dafa5f42891ba609e0e6b4df4f22ae7674fafbfe2c26b9c28c358316e03",
+      "events_by_kind": {
+        "1": 1057,
+        "2": 2114
+      },
+      "digest": 1781863171
+    },
+    "gcc-color": {
+      "bytes": 82856,
+      "sha256": "c3aab73e0e7e6cddaaba284c603943f9ecc42cbadb5c1646a69cd90b64a2342d",
+      "events_by_kind": {
+        "4": 8400,
+        "1": 4480,
+        "2": 1960
+      },
+      "digest": 3193483484
+    }
+  },
+  "sources": {
+    "parser.ts": {
+      "bytes": 3391,
+      "sha256": "d55335b468abc726f5eb5f2b58fdaf39479125374f47314845b8c2bd21eb8859"
+    },
+    "build/scan.ts": {
+      "bytes": 3567,
+      "sha256": "a425bae1fef177fe4f487dd63a023e44ad7deb781482039eb00b7985767e2d44"
+    },
+    "build/offset.ts": {
+      "bytes": 3416,
+      "sha256": "a4e36012fc6666d6d5e1870fa4723dd2d399f919279d04de3265297cae54c97b"
+    },
+    "parser.go": {
+      "bytes": 3348,
+      "sha256": "89d7a5ef070c2beb52005161c5f76334d61c69695c0a8d94b7beff8c174c27d6"
+    },
+    "parser.rs": {
+      "bytes": 4688,
+      "sha256": "f7e641aac276baff6f83df944501473f6beac73b088ae69ef77053a245df8c04"
+    },
+    "meter.c": {
+      "bytes": 1109,
+      "sha256": "91c49485300eb5dd196dcd531668820ea94c5775822a777125d2acb3ee3e54dc"
+    }
+  },
+  "executables": {
+    "rust-fast": {
+      "bytes": 359080,
+      "sha256": "fe4cd98f500e01c04d5e13c7aad37c095183a1ca7054316b12fd943de2044aa9"
+    },
+    "verus-scan": {
+      "bytes": 359144,
+      "sha256": "e3e0a36cfd4db0c830f81bd8328fc4c3284cb2e03729ea3f5ce854f8286ce469"
+    }
+  }
+}

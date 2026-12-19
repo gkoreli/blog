@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 534" width="960" height="534" role="img" aria-labelledby="title desc">
+<title id="title">Rust and Go trade places after a change to the text loop</title>
+<desc id="desc">Go leads on both original loops. Rust leads on both scans. Median megabytes per second for Git diff and Git grep on one virtual CPU.</desc>
+<rect width="960" height="534" fill="#faf9f6"/>
+<style>text{font-family:Inter,Arial,sans-serif;font-variant-numeric:tabular-nums;fill:#122432}.title{font-size:29px;font-weight:700}.bold{font-size:22px;font-weight:700}.label{font-size:18px;fill:#435263}.number{font-size:21px;font-weight:700}</style>
+<text x="32" y="48" class="title">The faster parser changed with the loop</text>
+<text x="32" y="81" class="label">Median MB/s  ·  4 KiB feeds  ·  9 rounds  ·  higher is faster</text>
+<path d="M480 112 V461" stroke="#d7dadd"/>
+<text x="32" y="139" class="bold">Colored diff</text>
+<path d="M131 397.0 H355" stroke="#d8dddf" stroke-dasharray="4 4"/>
+<path d="M131 297.4 H355" stroke="#d8dddf" stroke-dasharray="4 4"/>
+<path d="M131 197.79999999999998 H355" stroke="#d8dddf" stroke-dasharray="4 4"/>
+<path d="M131 325.288 L355 258.88800000000003" stroke="#006a80" stroke-width="4"/>
+<circle cx="131" cy="325.288" r="6" fill="#006a80" />
+<circle cx="355" cy="258.88800000000003" r="6" fill="#006a80" />
+<text x="117" y="332.288" text-anchor="end" class="number" style="fill:#006a80">Go 816</text>
+<text x="369" y="265.88800000000003" text-anchor="start" class="number" style="fill:#006a80">1,016</text>
+<path d="M131 367.784 L355 184.51999999999998" stroke="#b1421f" stroke-width="4"/>
+<circle cx="131" cy="367.784" r="6" fill="#b1421f" />
+<circle cx="355" cy="184.51999999999998" r="6" fill="#b1421f" />
+<text x="117" y="374.784" text-anchor="end" class="number" style="fill:#b1421f">Rust 688</text>
+<text x="369" y="191.51999999999998" text-anchor="start" class="number" style="fill:#b1421f">1,240</text>
+<text x="131" y="445" text-anchor="middle" class="label">Original</text>
+<text x="355" y="445" text-anchor="middle" class="label">Text scan</text>
+<text x="509" y="139" class="bold">Colored search</text>
+<path d="M608 397.0 H832" stroke="#d8dddf" stroke-dasharray="4 4"/>
+<path d="M608 297.4 H832" stroke="#d8dddf" stroke-dasharray="4 4"/>
+<path d="M608 197.79999999999998 H832" stroke="#d8dddf" stroke-dasharray="4 4"/>
+<path d="M608 356.828 L832 332.924" stroke="#006a80" stroke-width="4"/>
+<circle cx="608" cy="356.828" r="6" fill="#006a80" />
+<circle cx="832" cy="332.924" r="6" fill="#006a80" />
+<text x="594" y="363.828" text-anchor="end" class="number" style="fill:#006a80">Go 721</text>
+<text x="846" y="339.924" text-anchor="start" class="number" style="fill:#006a80">793</text>
+<path d="M608 381.396 L832 261.876" stroke="#b1421f" stroke-width="4"/>
+<circle cx="608" cy="381.396" r="6" fill="#b1421f" />
+<circle cx="832" cy="261.876" r="6" fill="#b1421f" />
+<text x="594" y="388.396" text-anchor="end" class="number" style="fill:#b1421f">Rust 647</text>
+<text x="846" y="268.876" text-anchor="start" class="number" style="fill:#b1421f">1,007</text>
+<text x="608" y="445" text-anchor="middle" class="label">Original</text>
+<text x="832" y="445" text-anchor="middle" class="label">Text scan</text>
+<path d="M32 476 H928" stroke="#d7dadd"/>
+<text x="32" y="510" class="label">Git output on Linux x86-64  ·  Code and data at gkoreli/blog</text>
+</svg>

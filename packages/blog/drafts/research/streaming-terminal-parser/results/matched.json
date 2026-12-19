@@ -1,0 +1,181 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "kernel": "6.18.64",
+  "arch": "x86_64",
+  "logical_cpus": 9,
+  "pinned_cpu": 8,
+  "versions": {
+    "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "go": "go version go1.27.5 linux/amd64",
+    "node": "v24.14.1",
+    "bun": "1.5.0+9749a871a",
+    "scriptc": "0.6.0",
+    "cc": "gcc (Debian 14.2.0-19) 14.2.0",
+    "git": "git version 2.56.1",
+    "nano": " GNU nano, version 8.4",
+    "python": "3.12.16"
+  },
+  "commands": {
+    "rust": [
+      "build/rust"
+    ],
+    "go": [
+      "build/go"
+    ],
+    "scriptc": [
+      "build/scriptc"
+    ],
+    "bun-jit": [
+      "build/bun-jit"
+    ],
+    "bun-aot": [
+      "build/bun-aot"
+    ],
+    "node": [
+      "node",
+      "parser.ts"
+    ],
+    "rust-fast": [
+      "build/rust-scan"
+    ],
+    "go-fast": [
+      "build/go-scan"
+    ],
+    "scriptc-fast": [
+      "build/scriptc-scan"
+    ],
+    "bun-aot-fast": [
+      "build/bun-scan"
+    ],
+    "bun-jit-fast": [
+      "build/jit-scan"
+    ],
+    "node-fast": [
+      "node",
+      "build/scan.ts"
+    ]
+  },
+  "inputs": {
+    "gcc": {
+      "bytes": 50096,
+      "sha256": "047edb45e60df36abee719818705679316e2f6fe012859eb188d0a15dd786b53",
+      "events": 2940,
+      "text_runs": 980,
+      "text_bytes": 48136,
+      "esc": 0,
+      "digest": 4273599233
+    },
+    "git-diff": {
+      "bytes": 76890,
+      "sha256": "d61426afcb08f0d3980ffecba6d078750664897b40c03217284041e2798eeee0",
+      "events": 6483,
+      "text_runs": 1507,
+      "text_bytes": 63484,
+      "esc": 2862,
+      "digest": 3527707960
+    },
+    "nano": {
+      "bytes": 47187,
+      "sha256": "8d4a90e00a5bf9a89e2bd1351e09e298c9476398614ed4041c773c2d0afa9343",
+      "events": 10386,
+      "text_runs": 4099,
+      "text_bytes": 17655,
+      "esc": 6030,
+      "digest": 4246641529
+    },
+    "git-plain": {
+      "bytes": 65598,
+      "sha256": "acf82dafa5f42891ba609e0e6b4df4f22ae7674fafbfe2c26b9c28c358316e03",
+      "events": 3171,
+      "text_runs": 1057,
+      "text_bytes": 63484,
+      "esc": 0,
+      "digest": 1781863171
+    },
+    "gcc-color": {
+      "bytes": 82856,
+      "sha256": "c3aab73e0e7e6cddaaba284c603943f9ecc42cbadb5c1646a69cd90b64a2342d",
+      "events": 14840,
+      "text_runs": 4480,
+      "text_bytes": 48136,
+      "esc": 8400,
+      "digest": 3193483484
+    }
+  },
+  "sources": {
+    "parser.ts": {
+      "bytes": 3391,
+      "sha256": "d55335b468abc726f5eb5f2b58fdaf39479125374f47314845b8c2bd21eb8859"
+    },
+    "build/scan.ts": {
+      "bytes": 3567,
+      "sha256": "a425bae1fef177fe4f487dd63a023e44ad7deb781482039eb00b7985767e2d44"
+    },
+    "build/offset.ts": {
+      "bytes": 3416,
+      "sha256": "a4e36012fc6666d6d5e1870fa4723dd2d399f919279d04de3265297cae54c97b"
+    },
+    "parser.go": {
+      "bytes": 3348,
+      "sha256": "89d7a5ef070c2beb52005161c5f76334d61c69695c0a8d94b7beff8c174c27d6"
+    },
+    "parser.rs": {
+      "bytes": 4688,
+      "sha256": "f7e641aac276baff6f83df944501473f6beac73b088ae69ef77053a245df8c04"
+    },
+    "meter.c": {
+      "bytes": 1109,
+      "sha256": "91c49485300eb5dd196dcd531668820ea94c5775822a777125d2acb3ee3e54dc"
+    },
+    "build/scan.go": {
+      "bytes": 3492,
+      "sha256": "d6642cd1438bd2ea550620a0764bea12ece4a2ebd0be5e3c6dd3a2622d41360c"
+    },
+    "build/scan.rs": {
+      "bytes": 5053,
+      "sha256": "796712dda702a9ac0179c9d6d36ca5a0cea70bf1038224b693927ee1fcddceed"
+    }
+  },
+  "executables": {
+    "rust": {
+      "bytes": 358776,
+      "sha256": "628136ffc3eb7095044c625450c775d5d46deb3eb6f2dd4784c68116b8228837"
+    },
+    "go": {
+      "bytes": 1613984,
+      "sha256": "071797d779be28aa52213477978723e64511038087b3be6cc60c51d608f600ec"
+    },
+    "scriptc": {
+      "bytes": 227456,
+      "sha256": "eaaa9419d986d09445b155e3bb5fad487689a321133422a75022180c33bb8a67"
+    },
+    "bun-jit": {
+      "bytes": 88788432,
+      "sha256": "0df570d39d32af4239f253564fdcf6343a870adced31ca0b69b0f2d68851025e"
+    },
+    "bun-aot": {
+      "bytes": 24156240,
+      "sha256": "3ed71d8f639edd99daa0ec968e0a459f71fbd49eef67c5ceb3c18bf867dcfcea"
+    },
+    "rust-fast": {
+      "bytes": 359080,
+      "sha256": "fe4cd98f500e01c04d5e13c7aad37c095183a1ca7054316b12fd943de2044aa9"
+    },
+    "go-fast": {
+      "bytes": 1613984,
+      "sha256": "1e77a5d746762fe17e1ef309a7b8215dd3483f5574be177a83c1d5b371dad07c"
+    },
+    "scriptc-fast": {
+      "bytes": 227448,
+      "sha256": "22ed550d7a0c88cb21699c73154ad5f79183f1a28f2ea4b7a088eea4fd09b80b"
+    },
+    "bun-aot-fast": {
+      "bytes": 24156240,
+      "sha256": "660eadd8c5d7a0fe2ada1e9bcc4412e68e8b51b3be86207192182bd131c6c131"
+    },
+    "bun-jit-fast": {
+      "bytes": 88788432,
+      "sha256": "542c5131a24d793dced455bfa873f7756486b4e6a2e66a56f997954f39813b5e"
+    }
+  }
+}
