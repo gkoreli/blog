@@ -62,6 +62,10 @@ mise v2026.12.15 repeated the reviewed file-edit results on macOS ARM64. Its art
 
 Dagger v1.0.0 still imported the previous bytes after a same-size edit that preserved modification time. Advancing the modification time brought the new bytes into the host directory and the build. The final unfiltered copy requested a checksum for the selected file after ordinary edits in the fixture. restic v0.20.0 remained the latest stable release. The draft matches the reviewed preview hash. [Stable Dagger trial](dagger/README.md#december-22-stable-release-check) · [restic release](https://github.com/restic/restic/releases/tag/v0.20.0) · [Reviewed preview](candidate-preview-2026-11-26.json).
 
+## December 22 preview with the new terminal dependency
+
+The ghostty-vt-js article added a WebAssembly dependency to the site's production build and changed the post renderer. An isolated checkout of the updated site installed from the frozen lockfile into a fresh package store with lifecycle scripts enabled. Workspace typecheck and validation of 41 Markdown posts passed. The 52-post build generated the exact reviewed #18 candidate and the terminal article with its WebAssembly and license notice. The preview kept the draft's November 30 date and checked #18's page, archive placement, feed, catalog, citations and social card. [Site revision](https://github.com/gkoreli/blog/commit/4bebe4d3898e5c3d9ee91961908a32b01ad66fb4) · [Preview receipt](candidate-preview-2026-12-22.json).
+
 ## Next bounded action
 
 A catch-up needs an approved publication time. Recheck consequential upstream changes and the current build inputs before using the release procedure for the actual publication date. [Queue and recovery procedure](../../../scheduled/README.md).
