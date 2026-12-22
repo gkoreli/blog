@@ -33,6 +33,7 @@
 @import '../components/sources/sources.css';
 @import '../components/stat-row/stat-row.css';
 @import '../components/steps/steps.css';
+@import '../components/terminal-example/terminal-example.css';
 @import '../components/timeline/timeline.css';
 @import '../components/topo-diagram/topo-diagram.css';
 @import '../components/topo-hero/topo-hero.css';

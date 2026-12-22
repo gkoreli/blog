@@ -8,6 +8,7 @@ Built with [@nisli/core](https://www.npmjs.com/package/@nisli/core) — a zero-d
 
 ## Read
 
+- [How ghostty-vt-js Powers CLI Tests and Shared Terminals](https://gkoreli.com/ghostty-vt-js)
 - [117 Pull Requests Later, It Wasn’t a Task Manager Anymore](https://gkoreli.com/one-hundred-pull-requests)
 - [ghx field notes](https://gkoreli.com/how-ghx-was-born)
 - [All engineering articles](https://gkoreli.com/engineering)
@@ -15,6 +16,7 @@ Built with [@nisli/core](https://www.npmjs.com/package/@nisli/core) — a zero-d
 
 ## Projects
 
+- [ghostty-vt-js](https://github.com/gkoreli/ghostty-vt-js) — read terminal screens from JavaScript, embed a web terminal and share live sessions
 - [ghx](https://github.com/gkoreli/ghx) — auditable repository reconnaissance for coding agents
 - [backlog-mcp](https://github.com/gkoreli/backlog-mcp) — local-first context, memory, and work history for agents
 - [@nisli/core](https://www.npmjs.com/package/@nisli/core) — zero-dependency reactive web components

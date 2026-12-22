@@ -52,6 +52,9 @@ importers:
       '@gkoreli/design':
         specifier: workspace:*
         version: link:../design
+      '@gkoreli/ghostty-vt-js':
+        specifier: 1.13.0
+        version: 1.13.0
       '@gkoreli/newsletter':
         specifier: workspace:*
         version: link:../newsletter
@@ -431,6 +434,15 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@gkoreli/ghostty-vt-js@1.13.0':
+    resolution: {integrity: sha512-B7+HhoSXJTqvQFoCSnO9wa5eYZM0wIwQNv8U0hjzu3xr4AX/PqJTyUiEFKklys9Dx8vd4qqifDZuD9z/uyki4Q==}
+    engines: {bun: '>=1.4.2', node: '>=22'}
+    peerDependencies:
+      react: '>=18'
+    peerDependenciesMeta:
+      react:
+        optional: true
 
   '@huggingface/jinja@0.5.13':
     resolution: {integrity: sha512-jM17MqFily1iyT/1LD3r5w8/CZiyapVB0+7vOw48PfVtzyKsXStmHE4jVTyDAD05Tqv3un1xrS9ILUU1ugQAYQ==}
@@ -2092,6 +2104,8 @@ snapshots:
 
   '@esbuild/win32-x64@0.27.3':
     optional: true
+
+  '@gkoreli/ghostty-vt-js@1.13.0': {}
 
   '@huggingface/jinja@0.5.13': {}
 

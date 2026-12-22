@@ -24,6 +24,7 @@
     "@gkoreli/animation": "workspace:*",
     "@gkoreli/client-observability": "workspace:*",
     "@gkoreli/design": "workspace:*",
+    "@gkoreli/ghostty-vt-js": "1.13.0",
     "@gkoreli/newsletter": "workspace:*",
     "@gkoreli/search": "workspace:*",
     "@gkoreli/site-audit": "workspace:*",

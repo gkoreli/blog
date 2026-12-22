@@ -51,6 +51,7 @@ function resolveNextRead(meta: PostMeta, allPosts: PostMeta[]): NextRead | null 
 }
 
 function feedbackRepository(meta: PostMeta): string {
+  if (meta.tags.includes('ghostty-vt-js')) return 'https://github.com/gkoreli/ghostty-vt-js';
   if (meta.tags.includes('ghx')) return 'https://github.com/gkoreli/ghx';
   if (meta.tags.includes('backlog-mcp')) return 'https://github.com/gkoreli/backlog-mcp';
   if (meta.tags.includes('nisli')) return 'https://github.com/gkoreli/nisli';

@@ -251,6 +251,12 @@ export function article() {
     either project publishes an integration.
   </p>
 
+  <p>
+    In a December follow-up, I used <a href="/ghostty-vt-js">ghostty-vt-js to test a command-line interface
+    and reconnect a terminal viewer</a>. The examples show which parts of a running session you can recover
+    from screen state and which still depend on the process.
+  </p>
+
   <h2>Use the narrowest owner that solves the job</h2>
 
   ${Prognosis({

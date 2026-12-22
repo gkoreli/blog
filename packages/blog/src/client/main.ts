@@ -16,3 +16,5 @@ localizeTimeElements();
 initReading();
 initSectionNavigation();
 initSubscribeForm({ logger });
+
+if (document.querySelector('nisli-terminal-example')) void import('./components/terminal-example.js');
