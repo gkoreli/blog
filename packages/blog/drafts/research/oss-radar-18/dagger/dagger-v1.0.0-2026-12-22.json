@@ -1,0 +1,318 @@
+{
+  "machine": {
+    "kernel": "6.18.22-0-virt",
+    "arch": "aarch64",
+    "distribution": "Alpine 3.23.4",
+    "docker": "29.5.2",
+    "host_mounts": false
+  },
+  "releases": {
+    "v1.0.0": {
+      "cli": "version:     v1.0.0\ncommit:      fdc58037\ndirty:       no\nplatform:    linux/arm64/v8\nrunner-host: image://registry.dagger.io/engine:v1.0.0",
+      "cli_sha256": "bdf8f1344b59af9141ac284f91b4e773d63a5697cc796d746c8b5db4415156d6",
+      "engine_image": {
+        "repo_digests": [
+          "registry.dagger.io/engine@sha256:9d95178c4495e08fa68a55cab610ff35a855cca13a19c3a77f3628c2ceb96da9"
+        ],
+        "image_id": "sha256:9d95178c4495e08fa68a55cab610ff35a855cca13a19c3a77f3628c2ceb96da9",
+        "os": "linux",
+        "architecture": "arm64",
+        "linux_arm64_manifest_digest": "sha256:bb13cb4c8dfaf6c481dc0fae7eee57cfb03f9c6de4c0512ae5890fb0567feb0e"
+      },
+      "runs": {
+        "first": {
+          "edit": null,
+          "local_inputs": {
+            "selected": "selected-v1\n",
+            "adjacent": "adjacent-v1\n",
+            "base": "base-v1\n"
+          },
+          "engine_host_inputs": {
+            "adjacent": "adjacent-v1\n",
+            "base": "base-v1\n",
+            "selected": "selected-v1\n"
+          },
+          "output": "selected-v1\n",
+          "copy_spans": [
+            {
+              "destination": "/result.txt",
+              "source": "/base.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/base.txt"
+              ]
+            },
+            {
+              "destination": "/selected.txt",
+              "source": "/selected.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/selected.txt"
+              ]
+            },
+            {
+              "destination": "/adjacent.txt",
+              "source": "/adjacent.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/adjacent.txt"
+              ]
+            },
+            {
+              "destination": "/result.txt",
+              "source": "/selected.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/selected.txt"
+              ]
+            }
+          ]
+        },
+        "unchanged": {
+          "edit": null,
+          "local_inputs": {
+            "selected": "selected-v1\n",
+            "adjacent": "adjacent-v1\n",
+            "base": "base-v1\n"
+          },
+          "engine_host_inputs": {
+            "adjacent": "adjacent-v1\n",
+            "base": "base-v1\n",
+            "selected": "selected-v1\n"
+          },
+          "output": "selected-v1\n",
+          "copy_spans": []
+        },
+        "adjacent_edited": {
+          "edit": {
+            "file": "adjacent.txt",
+            "same_size": true,
+            "same_mtime": false
+          },
+          "local_inputs": {
+            "selected": "selected-v1\n",
+            "adjacent": "adjacent-v2\n",
+            "base": "base-v1\n"
+          },
+          "engine_host_inputs": {
+            "adjacent": "adjacent-v2\n",
+            "base": "base-v1\n",
+            "selected": "selected-v1\n"
+          },
+          "output": "selected-v1\n",
+          "copy_spans": [
+            {
+              "destination": "/result.txt",
+              "source": "/base.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/base.txt"
+              ]
+            },
+            {
+              "destination": "/selected.txt",
+              "source": "/selected.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/selected.txt"
+              ]
+            },
+            {
+              "destination": "/adjacent.txt",
+              "source": "/adjacent.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/adjacent.txt"
+              ]
+            },
+            {
+              "destination": "/result.txt",
+              "source": "/selected.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/selected.txt"
+              ]
+            }
+          ]
+        },
+        "overwritten_base_edited": {
+          "edit": {
+            "file": "base.txt",
+            "same_size": true,
+            "same_mtime": false
+          },
+          "local_inputs": {
+            "selected": "selected-v1\n",
+            "adjacent": "adjacent-v2\n",
+            "base": "base-v2\n"
+          },
+          "engine_host_inputs": {
+            "adjacent": "adjacent-v2\n",
+            "base": "base-v2\n",
+            "selected": "selected-v1\n"
+          },
+          "output": "selected-v1\n",
+          "copy_spans": [
+            {
+              "destination": "/result.txt",
+              "source": "/base.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/base.txt"
+              ]
+            },
+            {
+              "destination": "/selected.txt",
+              "source": "/selected.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/selected.txt"
+              ]
+            },
+            {
+              "destination": "/adjacent.txt",
+              "source": "/adjacent.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/adjacent.txt"
+              ]
+            },
+            {
+              "destination": "/result.txt",
+              "source": "/selected.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/selected.txt"
+              ]
+            }
+          ]
+        },
+        "selected_edited": {
+          "edit": {
+            "file": "selected.txt",
+            "same_size": true,
+            "same_mtime": false
+          },
+          "local_inputs": {
+            "selected": "selected-v2\n",
+            "adjacent": "adjacent-v2\n",
+            "base": "base-v2\n"
+          },
+          "engine_host_inputs": {
+            "adjacent": "adjacent-v2\n",
+            "base": "base-v2\n",
+            "selected": "selected-v2\n"
+          },
+          "output": "selected-v2\n",
+          "copy_spans": [
+            {
+              "destination": "/result.txt",
+              "source": "/base.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/base.txt"
+              ]
+            },
+            {
+              "destination": "/selected.txt",
+              "source": "/selected.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/selected.txt"
+              ]
+            },
+            {
+              "destination": "/adjacent.txt",
+              "source": "/adjacent.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/adjacent.txt"
+              ]
+            },
+            {
+              "destination": "/result.txt",
+              "source": "/selected.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/selected.txt"
+              ]
+            }
+          ]
+        },
+        "mtime_preserved": {
+          "edit": {
+            "file": "selected.txt",
+            "same_size": true,
+            "same_mtime": true
+          },
+          "local_inputs": {
+            "selected": "selected-v3\n",
+            "adjacent": "adjacent-v2\n",
+            "base": "base-v2\n"
+          },
+          "engine_host_inputs": {
+            "adjacent": "adjacent-v2\n",
+            "base": "base-v2\n",
+            "selected": "selected-v2\n"
+          },
+          "output": "selected-v2\n",
+          "copy_spans": []
+        },
+        "mtime_advanced": {
+          "edit": {
+            "file": "selected.txt",
+            "same_size": true,
+            "same_mtime": false
+          },
+          "local_inputs": {
+            "selected": "selected-v3\n",
+            "adjacent": "adjacent-v2\n",
+            "base": "base-v2\n"
+          },
+          "engine_host_inputs": {
+            "adjacent": "adjacent-v2\n",
+            "base": "base-v2\n",
+            "selected": "selected-v3\n"
+          },
+          "output": "selected-v3\n",
+          "copy_spans": [
+            {
+              "destination": "/result.txt",
+              "source": "/base.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/base.txt"
+              ]
+            },
+            {
+              "destination": "/selected.txt",
+              "source": "/selected.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/selected.txt"
+              ]
+            },
+            {
+              "destination": "/adjacent.txt",
+              "source": "/adjacent.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/adjacent.txt"
+              ]
+            },
+            {
+              "destination": "/result.txt",
+              "source": "/selected.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/selected.txt"
+              ]
+            }
+          ]
+        }
+      },
+      "source_commit": "fdc58037bbb4d5e647b2b3ef180355209be00e0e",
+      "cli_archive_sha256": "3bd21392876d756babee16db158187a142f774a9c30f74a6cd04f4c5994053b0"
+    }
+  }
+}

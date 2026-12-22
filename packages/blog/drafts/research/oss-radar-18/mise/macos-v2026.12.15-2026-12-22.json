@@ -1,0 +1,122 @@
+{
+  "release": "v2026.12.15",
+  "source_commit": "10884a2c8afb963f8f9668b68717b2bc673ab82a",
+  "system": "Darwin",
+  "kernel": "27.2.0",
+  "arch": "arm64",
+  "binary": {
+    "version": "2026.12.15 macos-arm64 (2026-12-21)",
+    "sha256": "b49fa1881188ddc1b3e79f4667b8f1584be0749a981c4947d1b677fe20fc1ac9"
+  },
+  "published_archive_sha256": "5c8c0e6b89531d9fb071856aedc34980832691f290ca200fd3414e7d6a45f45f",
+  "ordinary": {
+    "initial": {
+      "output": "edition-A\n",
+      "restored_key": null,
+      "skipped_as_fresh": false,
+      "cache_miss": false
+    },
+    "unchanged_repeat": {
+      "output": "edition-A\n",
+      "restored_key": null,
+      "skipped_as_fresh": true,
+      "cache_miss": false
+    },
+    "edit": {
+      "same_size": true,
+      "same_mtime": true,
+      "same_inode": true,
+      "ctime_changed": true
+    },
+    "after_edit_with_existing_output": {
+      "output": "edition-A\n",
+      "restored_key": null,
+      "skipped_as_fresh": true,
+      "cache_miss": false
+    },
+    "forced_run": {
+      "output": "edition-B\n",
+      "restored_key": null,
+      "skipped_as_fresh": false,
+      "cache_miss": false
+    }
+  },
+  "artifact": {
+    "initial": {
+      "output": "edition-A\n",
+      "restored_key": null,
+      "skipped_as_fresh": false,
+      "cache_miss": true
+    },
+    "unchanged_repeat": {
+      "output": "edition-A\n",
+      "restored_key": "d179081be6898a60b43ff6d8eb753f4445ab5b014097f79965ed566418fc7916",
+      "skipped_as_fresh": false,
+      "cache_miss": false
+    },
+    "edit": {
+      "same_size": true,
+      "same_mtime": true,
+      "same_inode": true,
+      "ctime_changed": true
+    },
+    "after_edit_with_existing_output": {
+      "output": "edition-B\n",
+      "restored_key": null,
+      "skipped_as_fresh": false,
+      "cache_miss": true
+    },
+    "after_removing_output": {
+      "output": "edition-B\n",
+      "restored_key": "9b83e2ce233e95f982d15453efd2ffecf4d5404c312a9d88bfbae05e7713a093",
+      "skipped_as_fresh": false,
+      "cache_miss": false
+    }
+  },
+  "content_freshness": {
+    "initial": {
+      "output": "edition-A\n",
+      "restored_key": null,
+      "skipped_as_fresh": false,
+      "cache_miss": false
+    },
+    "unchanged_repeat": {
+      "output": "edition-A\n",
+      "restored_key": null,
+      "skipped_as_fresh": true,
+      "cache_miss": false
+    },
+    "edit": {
+      "same_size": true,
+      "same_mtime": true,
+      "same_inode": true,
+      "ctime_changed": true
+    },
+    "after_edit_with_existing_output": {
+      "output": "edition-B\n",
+      "restored_key": null,
+      "skipped_as_fresh": false,
+      "cache_miss": false
+    }
+  },
+  "same_bytes_rewrite": {
+    "content_freshness": true,
+    "source_changes": false,
+    "initial": {
+      "output": "edition-A\n",
+      "post_run_source": "edition-A\n",
+      "mtime_changed": true,
+      "declined_to_store_changed_source": false,
+      "restored_key": null,
+      "body_runs": 1
+    },
+    "rerun_after_output_removal": {
+      "output": "edition-A\n",
+      "post_run_source": "edition-A\n",
+      "mtime_changed": false,
+      "declined_to_store_changed_source": false,
+      "restored_key": "37e80bfcf1c2ffb5d2bc0d71bd4de3cb122b691dc621f8994546ce3adf1c7456",
+      "body_runs": 1
+    }
+  }
+}

@@ -56,6 +56,12 @@ The 08:00 Pacific target passed during the publication hold. The Monday morning 
 
 The release comparison confirmed that mise v2026.12.6 can store an artifact after an identical source rewrite with content freshness enabled. The fix operates after task execution, so the reviewed advice about declared inputs and freshness still applies. [Source rewrite comparison](mise/README.md#december-11-source-rewrite-comparison).
 
+## December 22 release check
+
+mise v2026.12.15 repeated the reviewed file-edit results on macOS ARM64. Its artifact cache also restored a generator's output after an identical source rewrite with content freshness enabled. [Named cases and receipt](mise/README.md#december-22-release-check).
+
+Dagger v1.0.0 still imported the previous bytes after a same-size edit that preserved modification time. Advancing the modification time brought the new bytes into the host directory and the build. The final unfiltered copy requested a checksum for the selected file after ordinary edits in the fixture. restic v0.20.0 remained the latest stable release. The draft matches the reviewed preview hash. [Stable Dagger trial](dagger/README.md#december-22-stable-release-check) · [restic release](https://github.com/restic/restic/releases/tag/v0.20.0) · [Reviewed preview](candidate-preview-2026-11-26.json).
+
 ## Next bounded action
 
 A catch-up needs an approved publication time. Recheck consequential upstream changes and the current build inputs before using the release procedure for the actual publication date. [Queue and recovery procedure](../../../scheduled/README.md).
