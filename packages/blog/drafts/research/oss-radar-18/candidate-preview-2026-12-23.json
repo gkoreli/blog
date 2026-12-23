@@ -1,0 +1,34 @@
+{
+  "stage": "reviewed_candidate_preview",
+  "verified_on": "2026-12-23",
+  "site_base_commit": "9682baae5299c9b5eed910cd713e719276dba41c",
+  "slug": "oss-radar-18-when-a-file-looks-unchanged",
+  "preview_date": "2026-11-30",
+  "source_sha256": "1ea602619a1f5f3944e1be4392283f24aff1d2f1e3ac674c266f300dc6ca620c",
+  "clean_install": {
+    "platform": "macOS ARM64",
+    "node": "24.14.1",
+    "pnpm": "9.15.4",
+    "frozen_lockfile": true,
+    "fresh_package_store": true,
+    "lifecycle_scripts": true,
+    "onnxruntime_postinstall": "passed"
+  },
+  "markdown_posts_validated": 41,
+  "post_count": 52,
+  "verified": [
+    "workspace typecheck",
+    "one matching H1, five article sections and three project headings",
+    "canonical and preview date",
+    "original article body in generated Markdown",
+    "restic directory conflict finding and destination guidance",
+    "OSS Radar archive, post catalog, dated RSS and sitemap entries",
+    "discovery files and citation representations",
+    "existing ghostty-vt-js post, WebAssembly and license notice"
+  ],
+  "social_card_png": [
+    1200,
+    600
+  ],
+  "publication_manifest_entries": 0
+}

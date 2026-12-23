@@ -1,0 +1,103 @@
+{
+  "restic": "restic 0.20.0 compiled with go1.27.4 on darwin/arm64",
+  "binary_sha256": "9263cc41641f056b32a09ac133974bed8359d3310d2f42f9e9e46b19760d80bf",
+  "system": "Darwin",
+  "architecture": "arm64",
+  "snapshot_mtime": 1704067200,
+  "existing_file_mtime": 1706745600,
+  "cases": {
+    "directory_never": {
+      "snapshot_entry": "directory",
+      "overwrite": "never",
+      "existing_file": true,
+      "dry_run": false,
+      "exit_status": 0,
+      "destination_after": {
+        "type": "directory",
+        "child_contents": "saved in snapshot\n"
+      },
+      "verified_files": 1,
+      "reported_not_a_directory": false
+    },
+    "directory_if_newer": {
+      "snapshot_entry": "directory",
+      "overwrite": "if-newer",
+      "existing_file": true,
+      "dry_run": false,
+      "exit_status": 0,
+      "destination_after": {
+        "type": "directory",
+        "child_contents": "saved in snapshot\n"
+      },
+      "verified_files": 1,
+      "reported_not_a_directory": false
+    },
+    "directory_never_dry_run": {
+      "snapshot_entry": "directory",
+      "overwrite": "never",
+      "existing_file": true,
+      "dry_run": true,
+      "exit_status": 1,
+      "destination_after": {
+        "type": "regular_file",
+        "contents": "present only at destination\n"
+      },
+      "verified_files": null,
+      "reported_not_a_directory": true
+    },
+    "regular_file_never": {
+      "snapshot_entry": "regular_file",
+      "overwrite": "never",
+      "existing_file": true,
+      "dry_run": false,
+      "exit_status": 0,
+      "destination_after": {
+        "type": "regular_file",
+        "contents": "present only at destination\n"
+      },
+      "verified_files": 0,
+      "reported_not_a_directory": false
+    },
+    "regular_file_if_newer": {
+      "snapshot_entry": "regular_file",
+      "overwrite": "if-newer",
+      "existing_file": true,
+      "dry_run": false,
+      "exit_status": 0,
+      "destination_after": {
+        "type": "regular_file",
+        "contents": "present only at destination\n"
+      },
+      "verified_files": 0,
+      "reported_not_a_directory": false
+    },
+    "regular_file_always": {
+      "snapshot_entry": "regular_file",
+      "overwrite": "always",
+      "existing_file": true,
+      "dry_run": false,
+      "exit_status": 0,
+      "destination_after": {
+        "type": "regular_file",
+        "contents": "saved in snapshot\n"
+      },
+      "verified_files": 1,
+      "reported_not_a_directory": false
+    },
+    "empty_target_never": {
+      "snapshot_entry": "directory",
+      "overwrite": "never",
+      "existing_file": false,
+      "dry_run": false,
+      "exit_status": 0,
+      "destination_after": {
+        "type": "directory",
+        "child_contents": "saved in snapshot\n"
+      },
+      "verified_files": 1,
+      "reported_not_a_directory": false
+    }
+  },
+  "source_commit": "9c88ff768f10c192dc6a87619a65a16374080e33",
+  "published_archive_sha256": "0962c515acd9fb6937a658e9d8505200f72a6a0c6a2d334c0290b8002377dfb7"
+}

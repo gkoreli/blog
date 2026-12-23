@@ -54,13 +54,15 @@ We backed up two versions of an 8 MiB file and used the same pair of snapshots o
 
 On 0.19.1, `--verify` caught the damaged file when we enabled it on the first restore. On Alpine, adding it on the second `if-changed` restore left the full-size damaged file in place. The policy had accepted its size and modification time. The verification pass checks files that went through content restoration. In a separate 0.20.0 test, the same policy retained an edited target with matching metadata and checked zero files. `--overwrite always --verify` recovered the snapshot's bytes and checked one. [Size and time check](https://github.com/restic/restic/blob/9c88ff768f10c192dc6a87619a65a16374080e33/internal/restorer/restorer.go#L734-L769) · [Verification scope](https://github.com/restic/restic/blob/9c88ff768f10c192dc6a87619a65a16374080e33/internal/restorer/restorer.go#L645-L682) · [Destination controls](https://github.com/gkoreli/blog/blob/main/packages/blog/drafts/research/oss-radar-18/destination-alpine-2026-11-25.json).
 
+A user found another way to lose a file in a reused target. On 0.20.0, we reproduced an existing file being replaced by a same-named directory from the snapshot even with `--overwrite never`. Restic verified the restored child file and exited successfully. Directory creation runs before the file overwrite check. [User report](https://github.com/restic/restic/issues/22299) · [Directory conflict trial](https://github.com/gkoreli/blog/blob/main/packages/blog/drafts/research/oss-radar-18/restic/restore-directory-macos-2026-12-23.json).
+
 ## What the projects show
 
 Content checks and metadata checks can coexist in the same workflow. restic's backup considered `ctime` when it picked up a same-size edit. Its `if-changed` restore could keep an existing file based on size and modification time alone. Dagger's narrower copy checksum still depended on what the host import had read. A trace or verification count tells you more when you know which files reach that step.
 
 ## The distillation
 
-mise's sandbox is worth trying on a Linux build whose inputs and output directory you can name. Change one real input and inspect the artifact you get back. If a generator feeds Dagger and preserves timestamps, compare a local file with what the engine sees before chasing a cache hit. For a restic recovery drill, start with an empty target and verify the result. When reusing a restore directory, you can compare the file with a `restic dump` of the same snapshot. If two paths initially shared the file, read the earlier copy too.
+mise's sandbox is worth trying on a Linux build whose inputs and output directory you can name. Change one real input and inspect the artifact you get back. If a generator feeds Dagger and preserves timestamps, compare a local file with what the engine sees before chasing a cache hit. For a restic recovery drill, start with an empty target and verify the result. Before reusing a target, save any files that exist only there. You can compare a recovered file with a `restic dump` of the same snapshot. If two paths initially shared the file, read the earlier copy too.
 
 ## Sources
 

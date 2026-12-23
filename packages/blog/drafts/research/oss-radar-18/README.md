@@ -60,11 +60,17 @@ The release comparison confirmed that mise v2026.12.6 can store an artifact afte
 
 mise v2026.12.15 repeated the reviewed file-edit results on macOS ARM64. Its artifact cache also restored a generator's output after an identical source rewrite with content freshness enabled. [Named cases and receipt](mise/README.md#december-22-release-check).
 
-Dagger v1.0.0 still imported the previous bytes after a same-size edit that preserved modification time. Advancing the modification time brought the new bytes into the host directory and the build. The final unfiltered copy requested a checksum for the selected file after ordinary edits in the fixture. restic v0.20.0 remained the latest stable release. The draft matches the reviewed preview hash. [Stable Dagger trial](dagger/README.md#december-22-stable-release-check) · [restic release](https://github.com/restic/restic/releases/tag/v0.20.0) · [Reviewed preview](candidate-preview-2026-11-26.json).
+Dagger v1.0.0 still imported the previous bytes after a same-size edit that preserved modification time. Advancing the modification time brought the new bytes into the host directory and the build. The final unfiltered copy requested a checksum for the selected file after ordinary edits in the fixture. restic v0.20.0 remained the latest stable release. The draft at that check matched the reviewed preview hash. [Stable Dagger trial](dagger/README.md#december-22-stable-release-check) · [restic release](https://github.com/restic/restic/releases/tag/v0.20.0) · [Reviewed preview](candidate-preview-2026-11-26.json).
 
 ## December 22 preview with the new terminal dependency
 
 The ghostty-vt-js article added a WebAssembly dependency to the site's production build and changed the post renderer. An isolated checkout of the updated site installed from the frozen lockfile into a fresh package store with lifecycle scripts enabled. Workspace typecheck and validation of 41 Markdown posts passed. The 52-post build generated the exact reviewed #18 candidate and the terminal article with its WebAssembly and license notice. The preview kept the draft's November 30 date and checked #18's page, archive placement, feed, catalog, citations and social card. [Site revision](https://github.com/gkoreli/blog/commit/4bebe4d3898e5c3d9ee91961908a32b01ad66fb4) · [Preview receipt](candidate-preview-2026-12-22.json).
+
+## December 23 restic directory conflict and review
+
+The released restic v0.20.0 binary replaced a regular file with a same-named directory under `--overwrite never` and `--overwrite if-newer`. In both cases `--verify` checked the restored child after the replacement and the command exited successfully. Both policies preserved the destination file when the snapshot also had a regular file there. The draft now tells readers to save files that exist only in a reused target before restoring. [Source trace and fixture](restic/README.md#december-23-directory-conflict-check).
+
+The revised candidate passed a clean frozen-lockfile install with lifecycle scripts enabled, workspace typecheck, and validation of 41 Markdown posts. The isolated 52-post build carried the new finding and advice into HTML and Markdown, and the archive, catalog, feed, citations and social card passed. The preview kept the original draft date. This receipt supersedes the earlier previews for release. [Revised candidate and source hash](candidate-preview-2026-12-23.json).
 
 ## Next bounded action
 
