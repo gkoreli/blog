@@ -72,6 +72,10 @@ The released restic v0.20.0 binary replaced a regular file with a same-named dir
 
 The revised candidate passed a clean frozen-lockfile install with lifecycle scripts enabled, workspace typecheck, and validation of 41 Markdown posts. The isolated 52-post build carried the new finding and advice into HTML and Markdown, and the archive, catalog, feed, citations and social card passed. The preview kept the original draft date. This receipt supersedes the earlier previews for release. [Revised candidate and source hash](candidate-preview-2026-12-23.json).
 
+## December 24–25 release follow-up
+
+The Linux task-cache trial on mise v2026.12.16 still distinguished permission to read a file from including its bytes in the cache key. The December 25 source comparison checked v2026.12.17. restic v0.20.0 remained the latest stable version. The proposed fix for a file blocking a directory now skips the blocked subtree, and a separate open proposal concerns reapplying directory metadata under `if-changed`. The manuscript matches the December 23 preview. [mise trial and source check](mise/README.md#december-24-linux-sandbox-check) · [Blocked subtree proposal](https://github.com/restic/restic/pull/22301/commits/a201d43ef66098969b60bff1558e32488830a952) · [Directory metadata proposal](https://github.com/restic/restic/pull/22171).
+
 ## Next bounded action
 
 A catch-up needs an approved publication time. Recheck consequential upstream changes and the current build inputs before using the release procedure for the actual publication date. [Queue and recovery procedure](../../../scheduled/README.md).

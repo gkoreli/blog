@@ -1,0 +1,169 @@
+{
+  "tested_on": "2026-12-24",
+  "environment": {
+    "distribution": "Alpine 3.23.4",
+    "system": "Linux",
+    "kernel": "6.18.22-0-virt",
+    "arch": "aarch64",
+    "mise": "2026.12.16 linux-arm64 (2026-12-23)"
+  },
+  "release": "v2026.12.16",
+  "source_commit": "03cab07e3ed0360829d851617d263547d9898008",
+  "published_archive_sha256": "a6728f8b974ed2075cc4dc8452131756325cc70c5bd34f58bd5187763d42303a",
+  "binary_sha256": "248ff967c1ef1a96ea69fe4aa94c138c5b86fa00ac3c2feae7774fb1f4cc079e",
+  "fixture_sha256": "01b9aed4e72b3d46f347f07bc2400ec01a33ddb56c4d93ffc816adb8253008d5",
+  "cases": {
+    "ordinary_cache": {
+      "sandbox_requested": false,
+      "declared_inputs": [
+        "src/app.txt"
+      ],
+      "runs": {
+        "first": {
+          "status": 0,
+          "output": "application\ndebug\n",
+          "diagnostics": [
+            "[build] cache miss: no matching cache entry"
+          ]
+        },
+        "mode_changed": {
+          "status": 0,
+          "output": "application\ndebug\n",
+          "diagnostics": [
+            "[build] restored outputs from cache 4a6f479768435de4b15862b05c41aa7f357ec34cc21357ae31de75641d10cf74"
+          ]
+        },
+        "fresh_output": {
+          "status": 0,
+          "output": "application\ndebug\n",
+          "diagnostics": [
+            "[build] restored outputs from cache 4a6f479768435de4b15862b05c41aa7f357ec34cc21357ae31de75641d10cf74"
+          ]
+        },
+        "source_changed": {
+          "status": 0,
+          "output": "application-v2\nrelease\n",
+          "diagnostics": [
+            "[build] cache miss: no matching cache entry"
+          ]
+        }
+      }
+    },
+    "sandbox_missing_input": {
+      "sandbox_requested": true,
+      "declared_inputs": [
+        "src/app.txt"
+      ],
+      "runs": {
+        "first": {
+          "status": 1,
+          "output": null,
+          "diagnostics": [
+            "[build] cache miss: no matching cache entry",
+            "cat: can't open 'build-mode.txt': Permission denied"
+          ]
+        },
+        "mode_changed": {
+          "status": 1,
+          "output": null,
+          "diagnostics": [
+            "[build] cache miss: no matching cache entry",
+            "cat: can't open 'build-mode.txt': Permission denied"
+          ]
+        },
+        "fresh_output": {
+          "status": 1,
+          "output": null,
+          "diagnostics": [
+            "[build] cache miss: no matching cache entry",
+            "cat: can't open 'build-mode.txt': Permission denied"
+          ]
+        },
+        "source_changed": {
+          "status": 1,
+          "output": null,
+          "diagnostics": [
+            "[build] cache miss: no matching cache entry",
+            "cat: can't open 'build-mode.txt': Permission denied"
+          ]
+        }
+      }
+    },
+    "sandbox_declared_input": {
+      "sandbox_requested": true,
+      "declared_inputs": [
+        "src/app.txt",
+        "build-mode.txt"
+      ],
+      "runs": {
+        "first": {
+          "status": 0,
+          "output": "application\ndebug\n",
+          "diagnostics": [
+            "[build] cache miss: no matching cache entry"
+          ]
+        },
+        "mode_changed": {
+          "status": 0,
+          "output": "application\nrelease\n",
+          "diagnostics": [
+            "[build] cache miss: no matching cache entry"
+          ]
+        },
+        "fresh_output": {
+          "status": 0,
+          "output": "application\nrelease\n",
+          "diagnostics": [
+            "[build] restored outputs from cache 90e351b93b06cf999235d4ab51d35ef0033bf260056521148275f267b941a3bf"
+          ]
+        },
+        "source_changed": {
+          "status": 0,
+          "output": "application-v2\nrelease\n",
+          "diagnostics": [
+            "[build] cache miss: no matching cache entry"
+          ]
+        }
+      }
+    },
+    "sandbox_with_read_allowance": {
+      "sandbox_requested": true,
+      "declared_inputs": [
+        "src/app.txt"
+      ],
+      "runs": {
+        "first": {
+          "status": 0,
+          "output": "application\ndebug\n",
+          "diagnostics": [
+            "[build] cache miss: no matching cache entry"
+          ]
+        },
+        "mode_changed": {
+          "status": 0,
+          "output": "application\ndebug\n",
+          "diagnostics": [
+            "[build] restored outputs from cache 3594966e64e8c65c90926be14dec11280d5e6790daf796054632119dce668e25"
+          ]
+        },
+        "fresh_output": {
+          "status": 0,
+          "output": "application\ndebug\n",
+          "diagnostics": [
+            "[build] restored outputs from cache 3594966e64e8c65c90926be14dec11280d5e6790daf796054632119dce668e25"
+          ]
+        },
+        "source_changed": {
+          "status": 0,
+          "output": "application-v2\nrelease\n",
+          "diagnostics": [
+            "[build] cache miss: no matching cache entry"
+          ]
+        }
+      },
+      "allowed_reads": [
+        "build-mode.txt"
+      ]
+    }
+  }
+}
