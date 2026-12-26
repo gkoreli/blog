@@ -1,0 +1,120 @@
+{
+  "restic": "restic 0.20.0 compiled with go1.27.4 on darwin/arm64",
+  "binary_sha256": "9263cc41641f056b32a09ac133974bed8359d3310d2f42f9e9e46b19760d80bf",
+  "system": "Darwin",
+  "architecture": "arm64",
+  "case_variants_share_inode": true,
+  "snapshot_name": "Inventory.txt",
+  "snapshot_mtime": 1704067200,
+  "snapshot_contents_after_all_restores": "snapshot contents\n",
+  "cases": {
+    "alias_delete": {
+      "destination_before": "inventory.txt",
+      "contents_before": "snapshot contents\n",
+      "mtime_before": 1704067200,
+      "overwrite_argument": "if-changed",
+      "delete": true,
+      "dry_run": false,
+      "exit_status": 0,
+      "destination_after": {},
+      "verified_files": 0,
+      "reported_unchanged_snapshot_file": true,
+      "reported_deleting_alias": true,
+      "reported_missing_file": false
+    },
+    "exact_spelling_delete": {
+      "destination_before": "Inventory.txt",
+      "contents_before": "snapshot contents\n",
+      "mtime_before": 1704067200,
+      "overwrite_argument": "if-changed",
+      "delete": true,
+      "dry_run": false,
+      "exit_status": 0,
+      "destination_after": {
+        "Inventory.txt": "snapshot contents\n"
+      },
+      "verified_files": 0,
+      "reported_unchanged_snapshot_file": true,
+      "reported_deleting_alias": false,
+      "reported_missing_file": false
+    },
+    "alias_without_delete": {
+      "destination_before": "inventory.txt",
+      "contents_before": "snapshot contents\n",
+      "mtime_before": 1704067200,
+      "overwrite_argument": "if-changed",
+      "delete": false,
+      "dry_run": false,
+      "exit_status": 0,
+      "destination_after": {
+        "inventory.txt": "snapshot contents\n"
+      },
+      "verified_files": 0,
+      "reported_unchanged_snapshot_file": true,
+      "reported_deleting_alias": false,
+      "reported_missing_file": false
+    },
+    "alias_changed_contents_delete": {
+      "destination_before": "inventory.txt",
+      "contents_before": "separate contents\n",
+      "mtime_before": 1704067260,
+      "overwrite_argument": "if-changed",
+      "delete": true,
+      "dry_run": false,
+      "exit_status": 1,
+      "destination_after": {},
+      "verified_files": null,
+      "reported_unchanged_snapshot_file": false,
+      "reported_deleting_alias": true,
+      "reported_missing_file": true
+    },
+    "alias_delete_dry_run": {
+      "destination_before": "inventory.txt",
+      "contents_before": "snapshot contents\n",
+      "mtime_before": 1704067200,
+      "overwrite_argument": "if-changed",
+      "delete": true,
+      "dry_run": true,
+      "exit_status": 0,
+      "destination_after": {
+        "inventory.txt": "snapshot contents\n"
+      },
+      "verified_files": null,
+      "reported_unchanged_snapshot_file": true,
+      "reported_deleting_alias": true,
+      "reported_missing_file": false
+    },
+    "empty_target_delete": {
+      "destination_before": null,
+      "contents_before": null,
+      "mtime_before": null,
+      "overwrite_argument": "if-changed",
+      "delete": true,
+      "dry_run": false,
+      "exit_status": 0,
+      "destination_after": {
+        "Inventory.txt": "snapshot contents\n"
+      },
+      "verified_files": 1,
+      "reported_unchanged_snapshot_file": false,
+      "reported_deleting_alias": false,
+      "reported_missing_file": false
+    },
+    "alias_default_overwrite_delete": {
+      "destination_before": "inventory.txt",
+      "contents_before": "snapshot contents\n",
+      "mtime_before": 1704067260,
+      "overwrite_argument": null,
+      "delete": true,
+      "dry_run": false,
+      "exit_status": 0,
+      "destination_after": {},
+      "verified_files": 0,
+      "reported_unchanged_snapshot_file": true,
+      "reported_deleting_alias": true,
+      "reported_missing_file": false
+    }
+  },
+  "source_commit": "9c88ff768f10c192dc6a87619a65a16374080e33",
+  "tested_on": "2026-12-26"
+}

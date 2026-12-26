@@ -74,7 +74,13 @@ The revised candidate passed a clean frozen-lockfile install with lifecycle scri
 
 ## December 24–25 release follow-up
 
-The Linux task-cache trial on mise v2026.12.16 still distinguished permission to read a file from including its bytes in the cache key. The December 25 source comparison checked v2026.12.17. restic v0.20.0 remained the latest stable version. The proposed fix for a file blocking a directory now skips the blocked subtree, and a separate open proposal concerns reapplying directory metadata under `if-changed`. The manuscript matches the December 23 preview. [mise trial and source check](mise/README.md#december-24-linux-sandbox-check) · [Blocked subtree proposal](https://github.com/restic/restic/pull/22301/commits/a201d43ef66098969b60bff1558e32488830a952) · [Directory metadata proposal](https://github.com/restic/restic/pull/22171).
+The Linux task-cache trial on mise v2026.12.16 still distinguished permission to read a file from including its bytes in the cache key. The December 25 source comparison checked v2026.12.17. restic v0.20.0 remained the latest stable version. The proposed fix for a file blocking a directory now skips the blocked subtree, and a separate open proposal concerns reapplying directory metadata under `if-changed`. The draft at that check matched the December 23 preview. [mise trial and source check](mise/README.md#december-24-linux-sandbox-check) · [Blocked subtree proposal](https://github.com/restic/restic/pull/22301/commits/a201d43ef66098969b60bff1558e32488830a952) · [Directory metadata proposal](https://github.com/restic/restic/pull/22171).
+
+## December 26 filename case and review
+
+restic v0.20.0 on a case-insensitive macOS volume deleted a matching file with a differently cased name under `--delete --verify`. The process exited successfully and verified zero files. An empty target restored and verified the file. The draft adds the result and tells readers to check that the expected files are present. The mise v2026.12.18 source review found a change to `!@gitignore` in worktrees inside an ignored directory. The task-cache fixtures use literal input paths. [restic source trace and controls](restic/README.md#december-26-case-insensitive-restore-check) · [mise source matching change](https://github.com/jdx/mise/pull/17503/files).
+
+The revised candidate built in isolation after a frozen-lockfile install that used cached package archives and reran the dependency lifecycle scripts. Workspace typecheck and validation of 41 Markdown posts passed. The 52-post build carried the new finding and advice into HTML and Markdown, and the archive, catalog, feed, citations and social card passed. This receipt supersedes the December 23 preview for release. [Revised candidate and source hash](candidate-preview-2026-12-26.json).
 
 ## Next bounded action
 
