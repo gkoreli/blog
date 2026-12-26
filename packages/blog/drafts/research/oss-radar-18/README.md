@@ -82,6 +82,10 @@ restic v0.20.0 on a case-insensitive macOS volume deleted a matching file with a
 
 The revised candidate built in isolation after a frozen-lockfile install that used cached package archives and reran the dependency lifecycle scripts. Workspace typecheck and validation of 41 Markdown posts passed. The 52-post build carried the new finding and advice into HTML and Markdown, and the archive, catalog, feed, citations and social card passed. This receipt supersedes the December 23 preview for release. [Revised candidate and source hash](candidate-preview-2026-12-26.json).
 
+## December 26 hard-link follow-up
+
+In a snapshot containing two hard-linked names, restic v0.20.0 under `never` and `if-newer` used a skipped target file as the source for the missing name. The new path held the local bytes, the existing path acquired the snapshot's mode and time, and `--verify` checked zero files. An empty target recovered both paths from the snapshot. The December 26 preview covers the current manuscript and its advice to check both presence and contents. [Source trace and six-case trial](restic/README.md#december-26-hard-links-in-the-snapshot).
+
 ## Next bounded action
 
 A catch-up needs an approved publication time. Recheck consequential upstream changes and the current build inputs before using the release procedure for the actual publication date. [Queue and recovery procedure](../../../scheduled/README.md).

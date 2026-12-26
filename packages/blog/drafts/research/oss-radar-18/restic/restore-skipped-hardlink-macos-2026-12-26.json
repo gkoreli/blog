@@ -1,0 +1,164 @@
+{
+  "restic": "restic 0.20.0 compiled with go1.27.4 on darwin/arm64",
+  "binary_sha256": "9263cc41641f056b32a09ac133974bed8359d3310d2f42f9e9e46b19760d80bf",
+  "system": "Darwin",
+  "architecture": "arm64",
+  "snapshot_contents_after_all_restores": {
+    "alpha.txt": "stored in snapshot\n",
+    "beta.txt": "stored in snapshot\n"
+  },
+  "cases": {
+    "linked_never_first_exists": {
+      "snapshot": "linked",
+      "overwrite": "never",
+      "before": {
+        "alpha.txt": {
+          "contents": "saved only locally\n",
+          "mode": "0600",
+          "mtime": 1706745600
+        }
+      },
+      "after": {
+        "alpha.txt": {
+          "contents": "saved only locally\n",
+          "mode": "0640",
+          "mtime": 1704067200
+        },
+        "beta.txt": {
+          "contents": "saved only locally\n",
+          "mode": "0640",
+          "mtime": 1704067200
+        }
+      },
+      "paths_share_inode": true,
+      "exit_status": 0,
+      "verified_files": 0
+    },
+    "linked_if_newer_first_exists": {
+      "snapshot": "linked",
+      "overwrite": "if-newer",
+      "before": {
+        "alpha.txt": {
+          "contents": "saved only locally\n",
+          "mode": "0600",
+          "mtime": 1706745600
+        }
+      },
+      "after": {
+        "alpha.txt": {
+          "contents": "saved only locally\n",
+          "mode": "0640",
+          "mtime": 1704067200
+        },
+        "beta.txt": {
+          "contents": "saved only locally\n",
+          "mode": "0640",
+          "mtime": 1704067200
+        }
+      },
+      "paths_share_inode": true,
+      "exit_status": 0,
+      "verified_files": 0
+    },
+    "linked_always_first_exists": {
+      "snapshot": "linked",
+      "overwrite": "always",
+      "before": {
+        "alpha.txt": {
+          "contents": "saved only locally\n",
+          "mode": "0600",
+          "mtime": 1706745600
+        }
+      },
+      "after": {
+        "alpha.txt": {
+          "contents": "stored in snapshot\n",
+          "mode": "0640",
+          "mtime": 1704067200
+        },
+        "beta.txt": {
+          "contents": "stored in snapshot\n",
+          "mode": "0640",
+          "mtime": 1704067200
+        }
+      },
+      "paths_share_inode": true,
+      "exit_status": 0,
+      "verified_files": 1
+    },
+    "independent_never_first_exists": {
+      "snapshot": "independent",
+      "overwrite": "never",
+      "before": {
+        "alpha.txt": {
+          "contents": "saved only locally\n",
+          "mode": "0600",
+          "mtime": 1706745600
+        }
+      },
+      "after": {
+        "alpha.txt": {
+          "contents": "saved only locally\n",
+          "mode": "0600",
+          "mtime": 1706745600
+        },
+        "beta.txt": {
+          "contents": "stored in snapshot\n",
+          "mode": "0640",
+          "mtime": 1704067200
+        }
+      },
+      "paths_share_inode": false,
+      "exit_status": 0,
+      "verified_files": 1
+    },
+    "linked_never_second_exists": {
+      "snapshot": "linked",
+      "overwrite": "never",
+      "before": {
+        "beta.txt": {
+          "contents": "saved only locally\n",
+          "mode": "0600",
+          "mtime": 1706745600
+        }
+      },
+      "after": {
+        "alpha.txt": {
+          "contents": "stored in snapshot\n",
+          "mode": "0640",
+          "mtime": 1704067200
+        },
+        "beta.txt": {
+          "contents": "saved only locally\n",
+          "mode": "0600",
+          "mtime": 1706745600
+        }
+      },
+      "paths_share_inode": false,
+      "exit_status": 0,
+      "verified_files": 1
+    },
+    "linked_never_empty": {
+      "snapshot": "linked",
+      "overwrite": "never",
+      "before": {},
+      "after": {
+        "alpha.txt": {
+          "contents": "stored in snapshot\n",
+          "mode": "0640",
+          "mtime": 1704067200
+        },
+        "beta.txt": {
+          "contents": "stored in snapshot\n",
+          "mode": "0640",
+          "mtime": 1704067200
+        }
+      },
+      "paths_share_inode": true,
+      "exit_status": 0,
+      "verified_files": 1
+    }
+  },
+  "source_commit": "9c88ff768f10c192dc6a87619a65a16374080e33",
+  "tested_on": "2026-12-26"
+}
