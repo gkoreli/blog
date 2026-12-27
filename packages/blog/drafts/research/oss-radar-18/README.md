@@ -86,6 +86,12 @@ The revised candidate built in isolation after a frozen-lockfile install that us
 
 In a snapshot containing two hard-linked names, restic v0.20.0 under `never` and `if-newer` used a skipped target file as the source for the missing name. The new path held the local bytes, the existing path acquired the snapshot's mode and time, and `--verify` checked zero files. An empty target recovered both paths from the snapshot. The December 26 preview covers the current manuscript and its advice to check both presence and contents. [Source trace and six-case trial](restic/README.md#december-26-hard-links-in-the-snapshot).
 
+## December 27 upstream follow-up
+
+mise v2026.12.19 records whether a flake shell was selected explicitly and where it sits in the tool lookup order in the task cache key. Its derived task sandbox still requires Linux. The trials used local tasks with literal file inputs and no flake. Dagger v1.0.0 and restic v0.20.0 remain the latest stable releases. [mise release](https://github.com/jdx/mise/releases/tag/v2026.12.19) · [Flake cache paths](https://github.com/jdx/mise/commit/0ab3b66026164c44b9a7d8e9d4a15c1eb5fa327c) · [Released task sandbox gate](https://github.com/jdx/mise/blob/0390ac454c75d81dcb838089254506834998da1c/src/task/task_cache_sandbox.rs#L29-L40).
+
+The revised restic delete proposal uses the filesystem to resolve a snapshot name missing from the directory listing, then compares the file identity against listed entries. A second proposal for the skipped hard-link source cites its author's reproductions on Linux and Windows. Both proposals are open. The released outcomes in the December 26 preview still apply. [Revised delete proposal](https://github.com/restic/restic/pull/22320/commits/378805426ee2dc03533001e6adb54ad91bc8a752) · [Hard-link issue](https://github.com/restic/restic/issues/22327) · [Second hard-link proposal](https://github.com/restic/restic/pull/22334).
+
 ## Next bounded action
 
 A catch-up needs an approved publication time. Recheck consequential upstream changes and the current build inputs before using the release procedure for the actual publication date. [Queue and recovery procedure](../../../scheduled/README.md).
