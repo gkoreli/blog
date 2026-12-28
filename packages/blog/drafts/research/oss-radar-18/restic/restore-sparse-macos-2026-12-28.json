@@ -1,0 +1,83 @@
+{
+  "restic": "restic 0.20.0 compiled with go1.27.4 on darwin/arm64",
+  "system": "Darwin",
+  "architecture": "arm64",
+  "binary_sha256": "9263cc41641f056b32a09ac133974bed8359d3310d2f42f9e9e46b19760d80bf",
+  "snapshot_size": 262336,
+  "snapshot_zero_prefix_size": 262144,
+  "repository_bytes_match": true,
+  "cases": {
+    "sparse_write_only": {
+      "mode_before": "0200",
+      "could_read_before": false,
+      "sparse": true,
+      "verify": false,
+      "exit_status": 0,
+      "size_after": 262336,
+      "zero_prefix_bytes": 0,
+      "prefix_equals_old": true,
+      "payload_matches": true,
+      "all_bytes_match": false,
+      "completed_verification": null,
+      "verification_mismatch_offset": null
+    },
+    "sparse_write_only_verified": {
+      "mode_before": "0200",
+      "could_read_before": false,
+      "sparse": true,
+      "verify": true,
+      "exit_status": 1,
+      "size_after": 262336,
+      "zero_prefix_bytes": 0,
+      "prefix_equals_old": true,
+      "payload_matches": true,
+      "all_bytes_match": false,
+      "completed_verification": null,
+      "verification_mismatch_offset": 0
+    },
+    "dense_write_only_verified": {
+      "mode_before": "0200",
+      "could_read_before": false,
+      "sparse": false,
+      "verify": true,
+      "exit_status": 0,
+      "size_after": 262336,
+      "zero_prefix_bytes": 262144,
+      "prefix_equals_old": false,
+      "payload_matches": true,
+      "all_bytes_match": true,
+      "completed_verification": 1,
+      "verification_mismatch_offset": null
+    },
+    "sparse_readable_verified": {
+      "mode_before": "0600",
+      "could_read_before": true,
+      "sparse": true,
+      "verify": true,
+      "exit_status": 0,
+      "size_after": 262336,
+      "zero_prefix_bytes": 262144,
+      "prefix_equals_old": false,
+      "payload_matches": true,
+      "all_bytes_match": true,
+      "completed_verification": 1,
+      "verification_mismatch_offset": null
+    },
+    "sparse_empty_verified": {
+      "mode_before": null,
+      "could_read_before": null,
+      "sparse": true,
+      "verify": true,
+      "exit_status": 0,
+      "size_after": 262336,
+      "zero_prefix_bytes": 262144,
+      "prefix_equals_old": false,
+      "payload_matches": true,
+      "all_bytes_match": true,
+      "completed_verification": 1,
+      "verification_mismatch_offset": null
+    }
+  },
+  "source_commit": "9c88ff768f10c192dc6a87619a65a16374080e33",
+  "tested_on": "2026-12-28"
+}

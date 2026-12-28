@@ -92,6 +92,10 @@ mise v2026.12.19 records whether a flake shell was selected explicitly and where
 
 The revised restic delete proposal uses the filesystem to resolve a snapshot name missing from the directory listing, then compares the file identity against listed entries. A second proposal for the skipped hard-link source cites its author's reproductions on Linux and Windows. Both proposals are open. The released outcomes in the December 26 preview still apply. [Revised delete proposal](https://github.com/restic/restic/pull/22320/commits/378805426ee2dc03533001e6adb54ad91bc8a752) · [Hard-link issue](https://github.com/restic/restic/issues/22327) · [Second hard-link proposal](https://github.com/restic/restic/pull/22334).
 
+## December 28 sparse restore follow-up
+
+restic v0.20.0 kept 256 KiB of old bytes when a sparse restore wrote over a write-only file. Verification caught the mismatch at offset zero. The empty-target control recovered and verified the expected bytes. The mise v2026.12.20 source review found an environment change for tasks run in an invocation subdirectory. The cache fixtures ran in their project roots. The accepted December 26 preview covers the current manuscript. [Sparse restore trial](restic/README.md#december-28-sparse-restore-check) · [mise release](https://github.com/jdx/mise/releases/tag/v2026.12.20) · [Subdirectory environment change](https://github.com/jdx/mise/pull/17623/files).
+
 ## Next bounded action
 
 A catch-up needs an approved publication time. Recheck consequential upstream changes and the current build inputs before using the release procedure for the actual publication date. [Queue and recovery procedure](../../../scheduled/README.md).
