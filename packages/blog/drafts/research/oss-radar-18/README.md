@@ -96,6 +96,10 @@ The revised restic delete proposal uses the filesystem to resolve a snapshot nam
 
 restic v0.20.0 kept 256 KiB of old bytes when a sparse restore wrote over a write-only file. Verification caught the mismatch at offset zero. The empty-target control recovered and verified the expected bytes. The mise v2026.12.20 source review found an environment change for tasks run in an invocation subdirectory. The cache fixtures ran in their project roots. The accepted December 26 preview covers the current manuscript. [Sparse restore trial](restic/README.md#december-28-sparse-restore-check) · [mise release](https://github.com/jdx/mise/releases/tag/v2026.12.20) · [Subdirectory environment change](https://github.com/jdx/mise/pull/17623/files).
 
+## December 30 implementation follow-up
+
+Dagger merged lazy reads for filtered Git workspaces and reuse of checksum-pinned HTTP downloads. The published v1.0.0 trial uses a local host import and a Dockerfile `COPY`. In restic, an open proposal would require a snapshot entry to record multiple links before the second restore pass treats it as a hard link. The December 26 preview covers the outcomes tested on the released binaries. [Dagger merge](https://github.com/dagger/dagger/pull/15683/files) · [Restic link-count proposal](https://github.com/restic/restic/pull/22342/files).
+
 ## Next bounded action
 
 A catch-up needs an approved publication time. Recheck consequential upstream changes and the current build inputs before using the release procedure for the actual publication date. [Queue and recovery procedure](../../../scheduled/README.md).
