@@ -100,6 +100,10 @@ restic v0.20.0 kept 256 KiB of old bytes when a sparse restore wrote over a writ
 
 Dagger merged lazy reads for filtered Git workspaces and reuse of checksum-pinned HTTP downloads. The published v1.0.0 trial uses a local host import and a Dockerfile `COPY`. In restic, an open proposal would require a snapshot entry to record multiple links before the second restore pass treats it as a hard link. The December 26 preview covers the outcomes tested on the released binaries. [Dagger merge](https://github.com/dagger/dagger/pull/15683/files) · [Restic link-count proposal](https://github.com/restic/restic/pull/22342/files).
 
+## December 31 release follow-up
+
+Dagger v1.0.1 repeated the stale host-import result for a same-size edit with a preserved modification time. The comparison also checked Docker's and Dagger's handling of a directory included by an exception to the ignore rules. The `.dockerignore` and `COPY --exclude` routes left out the nested temporary file. The task-cache key, sandbox and source-hashing files inspected for mise v2026.12.22 changed their error handling imports and macros. Restic merged the link-count guard to its default branch, and v0.20.0 remains its latest stable release. The December 26 preview covers the current manuscript. [Dagger runtime results](dagger/README.md#december-31-dagger-v101-checks) · [mise error library change](https://github.com/jdx/mise/commit/d2aea09c280513cdd51c0010d26f1233ec997f3c) · [restic merge](https://github.com/restic/restic/pull/22342).
+
 ## Next bounded action
 
 A catch-up needs an approved publication time. Recheck consequential upstream changes and the current build inputs before using the release procedure for the actual publication date. [Queue and recovery procedure](../../../scheduled/README.md).

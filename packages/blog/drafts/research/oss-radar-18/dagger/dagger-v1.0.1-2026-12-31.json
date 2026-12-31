@@ -1,0 +1,378 @@
+{
+  "machine": {
+    "kernel": "6.18.22-0-virt",
+    "arch": "aarch64",
+    "distribution": "Alpine 3.23.4",
+    "docker": "29.5.2",
+    "host_mounts": false
+  },
+  "releases": {
+    "v1.0.1": {
+      "cli": "version:     v1.0.1\ncommit:      ac669653\ndirty:       no\nplatform:    linux/arm64/v8\nrunner-host: image://registry.dagger.io/engine:v1.0.1",
+      "cli_sha256": "5c4780f3350cc381c0dc1006fef3c4c98db9b10c8b66bf578ef6e098cf2925ea",
+      "engine_image": {
+        "repo_digests": [
+          "registry.dagger.io/engine@sha256:cf36530e20fcc60306aaaeb2c77506ea72ceb8d630e4862506f7e03f91a57a3f"
+        ],
+        "image_id": "sha256:cf36530e20fcc60306aaaeb2c77506ea72ceb8d630e4862506f7e03f91a57a3f",
+        "os": "linux",
+        "architecture": "arm64",
+        "linux_arm64_manifest_digest": "sha256:2fb4f670b51a7103e03689494ca06efacd92da0227060d914f0ae44a7682e615"
+      },
+      "runs": {
+        "first": {
+          "edit": null,
+          "local_inputs": {
+            "selected": "selected-v1\n",
+            "adjacent": "adjacent-v1\n",
+            "base": "base-v1\n"
+          },
+          "engine_host_inputs": {
+            "adjacent": "adjacent-v1\n",
+            "base": "base-v1\n",
+            "selected": "selected-v1\n"
+          },
+          "output": "selected-v1\n",
+          "copy_spans": [
+            {
+              "destination": "/result.txt",
+              "source": "/base.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/base.txt"
+              ]
+            },
+            {
+              "destination": "/selected.txt",
+              "source": "/selected.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/selected.txt"
+              ]
+            },
+            {
+              "destination": "/adjacent.txt",
+              "source": "/adjacent.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/adjacent.txt"
+              ]
+            },
+            {
+              "destination": "/result.txt",
+              "source": "/selected.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/selected.txt"
+              ]
+            }
+          ]
+        },
+        "unchanged": {
+          "edit": null,
+          "local_inputs": {
+            "selected": "selected-v1\n",
+            "adjacent": "adjacent-v1\n",
+            "base": "base-v1\n"
+          },
+          "engine_host_inputs": {
+            "adjacent": "adjacent-v1\n",
+            "base": "base-v1\n",
+            "selected": "selected-v1\n"
+          },
+          "output": "selected-v1\n",
+          "copy_spans": []
+        },
+        "adjacent_edited": {
+          "edit": {
+            "file": "adjacent.txt",
+            "same_size": true,
+            "same_mtime": false
+          },
+          "local_inputs": {
+            "selected": "selected-v1\n",
+            "adjacent": "adjacent-v2\n",
+            "base": "base-v1\n"
+          },
+          "engine_host_inputs": {
+            "adjacent": "adjacent-v2\n",
+            "base": "base-v1\n",
+            "selected": "selected-v1\n"
+          },
+          "output": "selected-v1\n",
+          "copy_spans": [
+            {
+              "destination": "/result.txt",
+              "source": "/base.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/base.txt"
+              ]
+            },
+            {
+              "destination": "/selected.txt",
+              "source": "/selected.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/selected.txt"
+              ]
+            },
+            {
+              "destination": "/adjacent.txt",
+              "source": "/adjacent.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/adjacent.txt"
+              ]
+            },
+            {
+              "destination": "/result.txt",
+              "source": "/selected.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/selected.txt"
+              ]
+            }
+          ]
+        },
+        "overwritten_base_edited": {
+          "edit": {
+            "file": "base.txt",
+            "same_size": true,
+            "same_mtime": false
+          },
+          "local_inputs": {
+            "selected": "selected-v1\n",
+            "adjacent": "adjacent-v2\n",
+            "base": "base-v2\n"
+          },
+          "engine_host_inputs": {
+            "adjacent": "adjacent-v2\n",
+            "base": "base-v2\n",
+            "selected": "selected-v1\n"
+          },
+          "output": "selected-v1\n",
+          "copy_spans": [
+            {
+              "destination": "/result.txt",
+              "source": "/base.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/base.txt"
+              ]
+            },
+            {
+              "destination": "/selected.txt",
+              "source": "/selected.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/selected.txt"
+              ]
+            },
+            {
+              "destination": "/adjacent.txt",
+              "source": "/adjacent.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/adjacent.txt"
+              ]
+            },
+            {
+              "destination": "/result.txt",
+              "source": "/selected.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/selected.txt"
+              ]
+            }
+          ]
+        },
+        "selected_edited": {
+          "edit": {
+            "file": "selected.txt",
+            "same_size": true,
+            "same_mtime": false
+          },
+          "local_inputs": {
+            "selected": "selected-v2\n",
+            "adjacent": "adjacent-v2\n",
+            "base": "base-v2\n"
+          },
+          "engine_host_inputs": {
+            "adjacent": "adjacent-v2\n",
+            "base": "base-v2\n",
+            "selected": "selected-v2\n"
+          },
+          "output": "selected-v2\n",
+          "copy_spans": [
+            {
+              "destination": "/result.txt",
+              "source": "/base.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/base.txt"
+              ]
+            },
+            {
+              "destination": "/selected.txt",
+              "source": "/selected.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/selected.txt"
+              ]
+            },
+            {
+              "destination": "/adjacent.txt",
+              "source": "/adjacent.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/adjacent.txt"
+              ]
+            },
+            {
+              "destination": "/result.txt",
+              "source": "/selected.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/selected.txt"
+              ]
+            }
+          ]
+        },
+        "mtime_preserved": {
+          "edit": {
+            "file": "selected.txt",
+            "same_size": true,
+            "same_mtime": true
+          },
+          "local_inputs": {
+            "selected": "selected-v3\n",
+            "adjacent": "adjacent-v2\n",
+            "base": "base-v2\n"
+          },
+          "engine_host_inputs": {
+            "adjacent": "adjacent-v2\n",
+            "base": "base-v2\n",
+            "selected": "selected-v2\n"
+          },
+          "output": "selected-v2\n",
+          "copy_spans": []
+        },
+        "mtime_advanced": {
+          "edit": {
+            "file": "selected.txt",
+            "same_size": true,
+            "same_mtime": false
+          },
+          "local_inputs": {
+            "selected": "selected-v3\n",
+            "adjacent": "adjacent-v2\n",
+            "base": "base-v2\n"
+          },
+          "engine_host_inputs": {
+            "adjacent": "adjacent-v2\n",
+            "base": "base-v2\n",
+            "selected": "selected-v3\n"
+          },
+          "output": "selected-v3\n",
+          "copy_spans": [
+            {
+              "destination": "/result.txt",
+              "source": "/base.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/base.txt"
+              ]
+            },
+            {
+              "destination": "/selected.txt",
+              "source": "/selected.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/selected.txt"
+              ]
+            },
+            {
+              "destination": "/adjacent.txt",
+              "source": "/adjacent.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/adjacent.txt"
+              ]
+            },
+            {
+              "destination": "/result.txt",
+              "source": "/selected.txt",
+              "cached": false,
+              "checksum_paths": [
+                "/selected.txt"
+              ]
+            }
+          ]
+        }
+      },
+      "source_commit": "ac669653c462624f8d14a656e209b40791fba451",
+      "cli_archive_sha256": "0406957995ae64066d90215cb7e8508e42a267c40c49e612753b989560809e4b"
+    }
+  },
+  "tested_on": "2026-12-31",
+  "dockerfile_selection": {
+    "patterns": [
+      "**/scratch.txt",
+      "!settings"
+    ],
+    "native_dockerignore_files": [
+      ".dockerignore",
+      "Dockerfile",
+      "index.txt",
+      "settings/active.ini"
+    ],
+    "dagger": {
+      "directory_filter": {
+        "entries": [
+          ".dockerignore",
+          "Dockerfile",
+          "index.txt",
+          "settings/"
+        ],
+        "settings": {
+          "entries": [
+            "active.ini",
+            "scratch.txt"
+          ]
+        }
+      },
+      "dockerignore": {
+        "entries": [
+          ".dockerignore",
+          "Dockerfile",
+          "index.txt",
+          "settings/"
+        ],
+        "settings": {
+          "active": {
+            "contents": "mode=active\n"
+          },
+          "entries": [
+            "active.ini"
+          ]
+        }
+      },
+      "copy_exclude": {
+        "entries": [
+          "Dockerfile",
+          "index.txt",
+          "settings/"
+        ],
+        "settings": {
+          "active": {
+            "contents": "mode=active\n"
+          },
+          "entries": [
+            "active.ini"
+          ]
+        }
+      }
+    }
+  }
+}
